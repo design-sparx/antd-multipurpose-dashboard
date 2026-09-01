@@ -1,5 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ConfigProvider, Layout, Menu, MenuProps, SiderProps } from 'antd';
+import {
+  ConfigProvider,
+  Flex,
+  Layout,
+  Menu,
+  MenuProps,
+  SiderProps,
+} from 'antd';
 import {
   AppstoreAddOutlined,
   BarChartOutlined,
@@ -277,7 +284,7 @@ const SideNav = ({ ...others }: SideNavProps) => {
   const [openKeys, setOpenKeys] = useState(['']);
   const [current, setCurrent] = useState('');
   const { mytheme } = useSelector((state: RootState) => state.theme);
-  const colors = getThemeColors(mytheme as 'dark' | 'light');
+  const colors = getThemeColors(mytheme);
   const { tokens, styleName } = useDesignStyle();
 
   const onClick: MenuProps['onClick'] = (e) => {
@@ -320,16 +327,15 @@ const SideNav = ({ ...others }: SideNavProps) => {
       width={SIDER_WIDTH}
       {...others}
     >
-      <Logo
-        color="blue"
-        asLink
-        href={PATH_LANDING.root}
-        justify="center"
-        gap="small"
-        imgSize={{ h: 28, w: 28 }}
-        style={{ padding: '1rem 0' }}
-        showText={!isCollapsed}
-      />
+      <Flex justify="center" style={{ padding: '1rem 0' }}>
+        <Logo
+          color="blue"
+          asLink
+          href={PATH_LANDING.root}
+          imgHeight={28}
+          showText={!isCollapsed}
+        />
+      </Flex>
       <ConfigProvider
         theme={{
           components: {
