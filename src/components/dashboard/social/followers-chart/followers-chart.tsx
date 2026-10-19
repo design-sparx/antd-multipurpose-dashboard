@@ -9,196 +9,199 @@ type LineProps = {
   type: TabKeys;
 };
 
+const DD_DATA = [
+  {
+    month: 'Jan',
+    key: 'followers',
+    value: 125,
+  },
+  {
+    month: 'Jan',
+    key: 'following',
+    value: 51,
+  },
+  {
+    month: 'Jan',
+    key: 'blocked',
+    value: 6,
+  },
+  {
+    month: 'Feb',
+    key: 'followers',
+    value: 132,
+  },
+  {
+    month: 'Feb',
+    key: 'following',
+    value: 91,
+  },
+  {
+    month: 'Feb',
+    key: 'blocked',
+    value: 9,
+  },
+  {
+    month: 'Mar',
+    key: 'followers',
+    value: 141,
+  },
+  {
+    month: 'Mar',
+    key: 'following',
+    value: 34,
+  },
+  {
+    month: 'Mar',
+    key: 'blocked',
+    value: 3,
+  },
+  {
+    month: 'Apr',
+    key: 'followers',
+    value: 158,
+  },
+  {
+    month: 'Apr',
+    key: 'following',
+    value: 47,
+  },
+  {
+    month: 'Apr',
+    key: 'blocked',
+    value: 4,
+  },
+  {
+    month: 'May',
+    key: 'followers',
+    value: 133,
+  },
+  {
+    month: 'May',
+    key: 'following',
+    value: 63,
+  },
+  {
+    month: 'May',
+    key: 'blocked',
+    value: 6,
+  },
+  {
+    month: 'June',
+    key: 'followers',
+    value: 143,
+  },
+  {
+    month: 'June',
+    key: 'following',
+    value: 58,
+  },
+  {
+    month: 'June',
+    key: 'blocked',
+    value: 7,
+  },
+  {
+    month: 'July',
+    key: 'followers',
+    value: 176,
+  },
+  {
+    month: 'July',
+    key: 'following',
+    value: 56,
+  },
+  {
+    month: 'July',
+    key: 'blocked',
+    value: 6,
+  },
+  {
+    month: 'Aug',
+    key: 'followers',
+    value: 194,
+  },
+  {
+    month: 'Aug',
+    key: 'following',
+    value: 77,
+  },
+  {
+    month: 'Aug',
+    key: 'blocked',
+    value: 8,
+  },
+  {
+    month: 'Sep',
+    key: 'followers',
+    value: 115,
+  },
+  {
+    month: 'Sep',
+    key: 'following',
+    value: 99,
+  },
+  {
+    month: 'Sep',
+    key: 'blocked',
+    value: 10,
+  },
+  {
+    month: 'Oct',
+    key: 'followers',
+    value: 134,
+  },
+  {
+    month: 'Oct',
+    key: 'following',
+    value: 106,
+  },
+  {
+    month: 'Oct',
+    key: 'blocked',
+    value: 16,
+  },
+  {
+    month: 'Nov',
+    key: 'followers',
+    value: 110,
+  },
+  {
+    month: 'Nov',
+    key: 'following',
+    value: 88,
+  },
+  {
+    month: 'Nov',
+    key: 'blocked',
+    value: 8,
+  },
+  {
+    month: 'Dec',
+    key: 'followers',
+    value: 91,
+  },
+  {
+    month: 'Dec',
+    key: 'following',
+    value: 56,
+  },
+  {
+    month: 'Dec',
+    key: 'blocked',
+    value: 8,
+  },
+];
+
 const LineChart = ({ type }: LineProps) => {
-  const dd = [
-    {
-      month: 'Jan',
-      key: 'followers',
-      value: 125,
-    },
-    {
-      month: 'Jan',
-      key: 'following',
-      value: 51,
-    },
-    {
-      month: 'Jan',
-      key: 'blocked',
-      value: 6,
-    },
-    {
-      month: 'Feb',
-      key: 'followers',
-      value: 132,
-    },
-    {
-      month: 'Feb',
-      key: 'following',
-      value: 91,
-    },
-    {
-      month: 'Feb',
-      key: 'blocked',
-      value: 9,
-    },
-    {
-      month: 'Mar',
-      key: 'followers',
-      value: 141,
-    },
-    {
-      month: 'Mar',
-      key: 'following',
-      value: 34,
-    },
-    {
-      month: 'Mar',
-      key: 'blocked',
-      value: 3,
-    },
-    {
-      month: 'Apr',
-      key: 'followers',
-      value: 158,
-    },
-    {
-      month: 'Apr',
-      key: 'following',
-      value: 47,
-    },
-    {
-      month: 'Apr',
-      key: 'blocked',
-      value: 4,
-    },
-    {
-      month: 'May',
-      key: 'followers',
-      value: 133,
-    },
-    {
-      month: 'May',
-      key: 'following',
-      value: 63,
-    },
-    {
-      month: 'May',
-      key: 'blocked',
-      value: 6,
-    },
-    {
-      month: 'June',
-      key: 'followers',
-      value: 143,
-    },
-    {
-      month: 'June',
-      key: 'following',
-      value: 58,
-    },
-    {
-      month: 'June',
-      key: 'blocked',
-      value: 7,
-    },
-    {
-      month: 'July',
-      key: 'followers',
-      value: 176,
-    },
-    {
-      month: 'July',
-      key: 'following',
-      value: 56,
-    },
-    {
-      month: 'July',
-      key: 'blocked',
-      value: 6,
-    },
-    {
-      month: 'Aug',
-      key: 'followers',
-      value: 194,
-    },
-    {
-      month: 'Aug',
-      key: 'following',
-      value: 77,
-    },
-    {
-      month: 'Aug',
-      key: 'blocked',
-      value: 8,
-    },
-    {
-      month: 'Sep',
-      key: 'followers',
-      value: 115,
-    },
-    {
-      month: 'Sep',
-      key: 'following',
-      value: 99,
-    },
-    {
-      month: 'Sep',
-      key: 'blocked',
-      value: 10,
-    },
-    {
-      month: 'Oct',
-      key: 'followers',
-      value: 134,
-    },
-    {
-      month: 'Oct',
-      key: 'following',
-      value: 106,
-    },
-    {
-      month: 'Oct',
-      key: 'blocked',
-      value: 16,
-    },
-    {
-      month: 'Nov',
-      key: 'followers',
-      value: 110,
-    },
-    {
-      month: 'Nov',
-      key: 'following',
-      value: 88,
-    },
-    {
-      month: 'Nov',
-      key: 'blocked',
-      value: 8,
-    },
-    {
-      month: 'Dec',
-      key: 'followers',
-      value: 91,
-    },
-    {
-      month: 'Dec',
-      key: 'following',
-      value: 56,
-    },
-    {
-      month: 'Dec',
-      key: 'blocked',
-      value: 8,
-    },
-  ];
-  const [data, setData] = useState<any>([]);
+  const [data, setData] = useState<
+    Array<{ month: string; key: string; value: number }>
+  >([]);
 
   useEffect(() => {
     if (type === 'all') {
-      setData(dd);
+      setData(DD_DATA);
     } else {
-      setData(dd.filter((_) => _.key === type));
+      setData(DD_DATA.filter((_) => _.key === type));
     }
   }, [type]);
 
@@ -211,7 +214,7 @@ const LineChart = ({ type }: LineProps) => {
     stepType: 'hvh',
   };
 
-  // @ts-ignore
+  // @ts-expect-error - Line chart config type mismatch with antd-charts
   return <Line {...config} />;
 };
 

@@ -1,16 +1,29 @@
 /**
  * Authentication Service - DUMMY IMPLEMENTATION
- * Uses mock data only, no real API calls
+ * Uses mock data only, no real API calls.
+ *
+ * To connect a real backend, replace each dummy method below with an
+ * axios/fetch call to your API. The `apiClient` in src/services/api/apiClient.ts
+ * already handles mock vs live routing via VITE_USE_MOCK / VITE_USE_MOCK_DATA.
+ *
+ * Example real-backend login:
+ *   login: async (credentials: LoginDto): Promise<LoginResponse> => {
+ *     const response = await apiClient.post<LoginResponse>(
+ *       API_ENDPOINTS.AUTH.LOGIN,
+ *       credentials
+ *     );
+ *     tokenStorage.setTokens(response.token, response.refreshToken);
+ *     tokenStorage.setUser(response.user);
+ *     return response;
+ *   }
  */
 
 import { ApiResponseOfObject } from '../../types/api/generic.ts';
 import {
-  ChangePasswordRequestDto,
   LoginDto,
   LoginResponse,
   RefreshTokenResponse,
   RegisterDto,
-  ResetPasswordRequestDto,
 } from '../../types/api/auth.types';
 import { tokenStorage } from './tokenStorage';
 
@@ -112,9 +125,7 @@ export const authService = {
   /**
    * Reset password with token - DUMMY IMPLEMENTATION
    */
-  resetPassword: async (
-    _data: ResetPasswordRequestDto
-  ): Promise<ApiResponseOfObject> => {
+  resetPassword: async (): Promise<ApiResponseOfObject> => {
     console.log('[Auth Service - MOCK] Dummy password reset');
 
     return {
@@ -127,9 +138,7 @@ export const authService = {
   /**
    * Change password for authenticated user - DUMMY IMPLEMENTATION
    */
-  changePassword: async (
-    _data: ChangePasswordRequestDto
-  ): Promise<ApiResponseOfObject> => {
+  changePassword: async (): Promise<ApiResponseOfObject> => {
     console.log('[Auth Service - MOCK] Dummy password change');
 
     return {

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Alert, Button, Card, Carousel } from 'antd';
+import { Alert, Button, Card, Carousel, CarouselRef } from 'antd';
 import type { Projects } from '../../types';
 import { Loader, ProjectsCard } from '../../components';
 import { useStylesContext } from '../../contexts';
@@ -21,11 +21,9 @@ export const ProjectCarouselCard = ({
   projectsLoading,
 }: ProjectCarouselCardProps) => {
   const stylesContext = useStylesContext();
-  const sliderRef = useRef<any>(null);
+  const sliderRef = useRef<CarouselRef>(null);
 
-  const filteredProjects = projectsData
-    .filter(filterStatus)
-    .slice(0, 4);
+  const filteredProjects = projectsData.filter(filterStatus).slice(0, 4);
 
   return (
     <Card

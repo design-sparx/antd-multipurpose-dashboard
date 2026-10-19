@@ -38,7 +38,7 @@ export const PasswordResetPage = () => {
   const [loading, setLoading] = useState(false);
   const { message } = App.useApp();
 
-  const onFinish = (values: any) => {
+  const onFinish = (values: FieldType) => {
     console.log('Success:', values);
     setLoading(true);
 
@@ -60,8 +60,8 @@ export const PasswordResetPage = () => {
     }, 1500);
   };
 
-  const onFinishFailed = (errorInfo: any) => {
-    console.log('Failed:', errorInfo);
+  const onFinishFailed = () => {
+    console.log('Failed');
   };
 
   return (

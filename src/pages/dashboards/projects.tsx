@@ -119,7 +119,7 @@ const RevenueColumnChart = () => {
       ],
     },
   };
-  // @ts-ignore
+  // @ts-expect-error - Column chart config type mismatch with antd-charts
   return <Column {...config} />;
 };
 
@@ -182,9 +182,7 @@ export const ProjectsDashboardPage = () => {
       <Helmet>
         <title>Projects | Antd Dashboard</title>
       </Helmet>
-      <PageHeader
-        title="projects dashboard"
-      />
+      <PageHeader title="projects dashboard" />
       <Row
         gutter={[
           { xs: 8, sm: 16, md: 24, lg: 32 },

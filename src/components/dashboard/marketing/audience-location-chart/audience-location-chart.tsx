@@ -129,7 +129,7 @@ const CirclePackingChart = () => {
     color: 'rgb(252, 253, 191)-rgb(231, 82, 99)-rgb(183, 55, 121)',
     // 自定义 label 样式
     label: {
-      formatter: ({ name }: any) => {
+      formatter: ({ name }: { name: string }) => {
         return name !== 'root' ? name : '';
       },
       // 偏移
@@ -143,7 +143,7 @@ const CirclePackingChart = () => {
     legend: false,
   };
 
-  // @ts-ignore
+  // @ts-expect-error - CirclePacking chart config type mismatch with antd-charts
   return <CirclePacking {...config} />;
 };
 
