@@ -1,5 +1,13 @@
 # antd-multi-dashboard
 
+## 2.0.5
+
+### Patch Changes
+
+- ae70420: Fix lint to pass with zero warnings, make mock mode configurable via env var, add type-safe mock endpoint registry, add agent onboarding docs, and add auth error state/clearError
+- ae70420: Refactor home page dashboard images to antd Masonry grid with all 10 dashboard pages and add contributors avatar group below the hero section
+- bc92317: Apply React best-practices review fixes: type query hooks against domain types matching mock data and remove unsafe casts, add a React error boundary wired into route layouts, replace hard 401 `window.location` redirects with react-router `navigate` preserving `from`, initialize ReactGA once in an effect, memoize layout style computations, centralize mutation error surfacing via `App.useApp()`, add regression tests, and fix explicit extension imports
+
 ## 2.0.4
 
 ### Patch Changes
