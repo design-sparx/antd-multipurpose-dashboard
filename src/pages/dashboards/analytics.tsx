@@ -260,7 +260,7 @@ const AnalyticsDashboard = () => {
         <Col xs={24} lg={8}>
           <NotificationsCard
             data={notificationsData as unknown as Notifications[]}
-            error={notificationsError?.toString()}
+            error={notificationsError}
             loading={notificationsLoading}
           />
         </Col>

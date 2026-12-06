@@ -57,7 +57,7 @@ const MultiLineChart = ({ data }: ChartProps) => {
       },
     ],
     connectedArea: {
-      style: (oldStyle: any) => {
+      style: (oldStyle: React.CSSProperties) => {
         return {
           fill: 'rgba(0,0,0,0.25)',
           stroke: oldStyle.fill,
@@ -74,7 +74,7 @@ const MultiLineChart = ({ data }: ChartProps) => {
     },
   };
 
-  // @ts-ignore
+  // @ts-expect-error - Column chart config type mismatch with antd-charts
   return <Column {...config} />;
 };
 

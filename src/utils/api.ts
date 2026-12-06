@@ -47,7 +47,9 @@ export const extractErrors = <T>(
 /**
  * Build query parameters for API requests
  */
-export const buildQueryParams = (params: Record<string, any>): string => {
+export const buildQueryParams = (
+  params: Record<string, string | number | boolean>
+): string => {
   const searchParams = new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {

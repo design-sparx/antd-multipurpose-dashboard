@@ -26,11 +26,8 @@ export const CorporateLayout = () => {
 
   return (
     <>
-      {/*@ts-ignore*/}
       <AppLayout>
-        <PageHeader
-          title="corporate"
-        />
+        <PageHeader title="corporate" />
         <Row {...stylesContext?.rowProps}>
           <Col xs={24} md={16} xl={18}>
             <Outlet />

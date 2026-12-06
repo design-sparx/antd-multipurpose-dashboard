@@ -66,7 +66,7 @@ const ColumnChart = () => {
       },
     },
   };
-  // @ts-ignore
+  // @ts-expect-error - Column chart config type mismatch with antd-charts
   return <Column {...config} />;
 };
 

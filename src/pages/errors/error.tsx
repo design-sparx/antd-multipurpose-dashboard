@@ -4,7 +4,7 @@ import { BackBtn, RefreshBtn } from '../../components';
 
 const { Paragraph, Text } = Typography;
 
-type Error = unknown | any;
+type Error = { statusText?: string; message?: string } | unknown;
 
 export const ErrorPage = () => {
   const error: Error = useRouteError();
@@ -28,7 +28,13 @@ export const ErrorPage = () => {
             The page you tried to open has the following error:
           </Text>
         </Paragraph>
-        <Paragraph copyable>{error.statusText || error.message}</Paragraph>
+        <Paragraph copyable>
+          {error instanceof Error
+            ? error.message
+            : typeof error === 'object' && error !== null && 'message' in error
+              ? String((error as { message?: string }).message)
+              : String(error)}
+        </Paragraph>
       </div>
     </Result>
   );

@@ -38,7 +38,7 @@ const RadialChart = () => {
     radius: 1,
     innerRadius: 0.5,
     tooltip: {
-      formatter: (datum: any) => {
+      formatter: (datum: { count: number }) => {
         return {
           name: 'count',
           value: datum.count,
@@ -46,7 +46,7 @@ const RadialChart = () => {
       },
     },
     colorField: 'count',
-    color: ({ count }: any) => {
+    color: ({ count }: { count: number }) => {
       if (count > 5000) {
         return '#36c361';
       } else if (count > 1000) {
@@ -65,7 +65,7 @@ const RadialChart = () => {
     },
   };
 
-  // @ts-ignore
+  // @ts-expect-error - RadialBar chart config type mismatch with antd-charts
   return <RadialBar {...config} />;
 };
 

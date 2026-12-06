@@ -21,7 +21,7 @@ const BarChart = ({ data }: BarProps) => {
       position: 'top-left',
     },
   };
-  // @ts-ignore
+  // @ts-expect-error - Bar chart config type mismatch with antd-charts
   return <Bar {...config} />;
 };
 

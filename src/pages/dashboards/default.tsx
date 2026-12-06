@@ -78,7 +78,7 @@ export const DefaultDashboardPage = () => {
         <Col span={24}>
           <TasksListCard
             data={tasksListData as unknown as Tasks[]}
-            error={tasksListError?.toString()}
+            error={tasksListError}
             loading={tasksListLoading}
           />
         </Col>
@@ -90,7 +90,7 @@ export const DefaultDashboardPage = () => {
               o.status.toLowerCase() === 'in progress'
             }
             projectsData={projectsData as unknown as Projects[]}
-            projectsError={projectsError?.toString()}
+            projectsError={projectsError?.toString() ?? undefined}
             projectsLoading={projectsLoading}
           />
         </Col>
@@ -99,14 +99,14 @@ export const DefaultDashboardPage = () => {
             title="Queued projects"
             filterStatus={(o: Projects) => o.status.toLowerCase() === 'on hold'}
             projectsData={projectsData as unknown as Projects[]}
-            projectsError={projectsError?.toString()}
+            projectsError={projectsError?.toString() ?? undefined}
             projectsLoading={projectsLoading}
           />
         </Col>
         <Col xs={24} lg={8}>
           <NotificationsCard
             data={notificationsData as unknown as Notifications[]}
-            error={notificationsError?.toString()}
+            error={notificationsError}
             loading={notificationsLoading}
           />
         </Col>

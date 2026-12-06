@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f0f2f5" />
+  <rect x="40" y="40" width="720" height="520" rx="16" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" />
+  <rect x="40" y="40" width="6" height="520" fill="#076ee5" />
+  <text x="400" y="300" font-family="Arial,sans-serif" font-size="34" fill="#595959" text-anchor="middle" font-weight="600">Landing-frame</text>
+  <text x="400" y="345" font-family="Arial,sans-serif" font-size="18" fill="#a0a0a0" text-anchor="middle">placeholder — replace with screenshot</text>
+</svg>

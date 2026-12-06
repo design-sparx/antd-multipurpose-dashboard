@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-// @ts-ignore - JSON mock data uses string values for priority/status/category/color instead of numbers
 import TasksListData from '@mocks/TasksList.json';
 
 import { TasksListCard } from './tasks-list-card';
@@ -19,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    // @ts-ignore - Mock data doesn't match exact type requirements
+    // @ts-expect-error - Mock data doesn't match exact type requirements
     data: TasksListData,
     style: { width: 800 },
   },
@@ -34,7 +33,7 @@ export const Loading: Story = {
 
 export const Error: Story = {
   args: {
-    error: 'Error fetching items',
+    error: { message: 'Error fetching items' } as Error,
     style: { width: 800 },
   },
 };

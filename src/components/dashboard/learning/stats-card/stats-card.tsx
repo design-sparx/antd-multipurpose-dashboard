@@ -6,7 +6,7 @@ import CountUp from 'react-countup';
 type Props = {
   title: string;
   value: number;
-  icon: any;
+  icon: React.ComponentType<{ style?: React.CSSProperties }>;
   color: string;
   progress: number;
 } & CardProps;

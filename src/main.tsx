@@ -27,6 +27,7 @@ const queryClient = new QueryClient({
   },
 });
 
+// eslint-disable-next-line react-refresh/only-export-components
 function PersistLoading() {
   return (
     <Flex align="center" justify="center" style={{ height: '100vh' }}>
@@ -35,6 +36,7 @@ function PersistLoading() {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
