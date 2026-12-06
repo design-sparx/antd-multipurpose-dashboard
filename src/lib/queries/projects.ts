@@ -9,8 +9,10 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
+import type { Projects } from '../../types';
 
 // ==================== ENUMS ====================
 
@@ -94,7 +96,7 @@ export const projectKeys = {
 
 const projectsApi = {
   getAll: () =>
-    apiRequest.get<ProjectDto[]>(API_ENDPOINTS.DASHBOARD.PROJECTS.LIST),
+    apiRequest.get<Projects[]>(API_ENDPOINTS.DASHBOARD.PROJECTS.LIST),
 
   getById: (id: string) =>
     apiRequest.get<ProjectDto>(API_ENDPOINTS.DASHBOARD.PROJECTS.GET(id)),
@@ -111,7 +113,7 @@ const projectsApi = {
 
 // ==================== QUERY HOOKS ====================
 
-export const useProjects = (options?: UseQueryOptions<ProjectDto[]>) => {
+export const useProjects = (options?: UseQueryOptions<Projects[]>) => {
   return useQuery({
     queryKey: projectKeys.all,
     queryFn: projectsApi.getAll,
@@ -131,17 +133,20 @@ export const useProject = (id: string) => {
 
 export const useCreateProject = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: projectsApi.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: projectKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateProject = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<ProjectDto> }) =>
@@ -152,16 +157,19 @@ export const useUpdateProject = () => {
         queryKey: projectKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteProject = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: projectsApi.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: projectKeys.all });
     },
+    onError: showError,
   });
 };

@@ -9,6 +9,7 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
 
@@ -121,17 +122,20 @@ export const useCampaign = (id: string) => {
 
 export const useCreateCampaign = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: campaignsApi.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: campaignKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateCampaign = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<CampaignAdDto> }) =>
@@ -142,16 +146,19 @@ export const useUpdateCampaign = () => {
         queryKey: campaignKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteCampaign = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: campaignsApi.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: campaignKeys.all });
     },
+    onError: showError,
   });
 };

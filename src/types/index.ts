@@ -25,13 +25,13 @@ import type {
   Exam,
   CommunityGroup,
   StudyStatistics,
-} from './learnings.ts';
+} from './learnings';
 import type {
   TruckDelivery,
   DeliveryAnalytics,
   Truck,
   DeliveryRequest,
-} from './logistics.ts';
+} from './logistics';
 import type { Tasks, CountryOrder, ChannelUser } from './dashboard';
 import type { Notifications } from './notifications';
 import type { Employee } from './employee';

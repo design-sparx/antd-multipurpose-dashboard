@@ -50,6 +50,7 @@ import {
   GuestLayout,
   UserAccountLayout,
 } from '../layouts';
+import { ErrorBoundary } from '../components';
 import React, { ReactNode, useEffect } from 'react';
 import { AboutPage } from '../pages/about.tsx';
 import { ProtectedRoute } from '../utils/ProtectedRoute';
@@ -78,14 +79,14 @@ type PageProps = {
 };
 
 // Create an HOC to wrap your route components with ScrollToTop
-const PageWrapper = ({ children }: PageProps) => {
-  return (
+const PageWrapper = ({ children }: PageProps) => (
+  <ErrorBoundary>
     <>
       <ScrollToTop />
       {children}
     </>
-  );
-};
+  </ErrorBoundary>
+);
 
 // Create the router
 const router = createBrowserRouter([

@@ -29,6 +29,37 @@ const isMockMode = (): boolean => {
 };
 
 /**
+ * Client-side navigate reference, set by a component mounted inside the
+ * react-router tree (e.g. AppLayout). Used by the API client so a 401
+ * performs a client-side navigation instead of a hard window.location
+ * redirect, preserving the `from` location so users return after login.
+ */
+let routerNavigate:
+  | ((to: string, options?: { replace?: boolean; state?: unknown }) => void)
+  | null = null;
+
+/**
+ * Register the react-router navigate function with the API client.
+ */
+export const setRouterNavigate = (
+  navigate: (
+    to: string,
+    options?: { replace?: boolean; state?: unknown }
+  ) => void
+): void => {
+  routerNavigate = navigate;
+};
+
+const navigateToSignin = (): void => {
+  const from = window.location.pathname;
+  if (routerNavigate) {
+    routerNavigate('/auth/signin', { replace: true, state: { from } });
+  } else {
+    window.location.href = '/auth/signin';
+  }
+};
+
+/**
  * Create axios instance with default configuration
  */
 const apiClient: AxiosInstance = axios.create({
@@ -111,7 +142,7 @@ apiClient.interceptors.response.use(
         if (!refreshToken) {
           // No refresh token, logout user
           tokenStorage.clearAuth();
-          window.location.href = '/auth/signin';
+          navigateToSignin();
           return Promise.reject(error);
         }
 

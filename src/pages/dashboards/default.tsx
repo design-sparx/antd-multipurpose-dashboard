@@ -12,7 +12,7 @@ import { FilterOutlined } from '@ant-design/icons';
 import { Helmet } from 'react-helmet-async';
 import { useStylesContext } from '../../contexts';
 import { useTasks, useProjects, useNotifications } from '../../lib/queries';
-import { Projects, Tasks, Notifications } from '../../types';
+import { Projects } from '../../types';
 import { ACTIVITY_DATA, CARD_PROPS, TASKS_DATA } from './default-data';
 import { DashboardFiltersDrawer } from './DashboardFiltersDrawer';
 import { ProjectCarouselCard } from './ProjectCarouselCard';
@@ -77,7 +77,7 @@ export const DefaultDashboardPage = () => {
 
         <Col span={24}>
           <TasksListCard
-            data={tasksListData as unknown as Tasks[]}
+            data={tasksListData}
             error={tasksListError}
             loading={tasksListLoading}
           />
@@ -89,7 +89,7 @@ export const DefaultDashboardPage = () => {
             filterStatus={(o: Projects) =>
               o.status.toLowerCase() === 'in progress'
             }
-            projectsData={projectsData as unknown as Projects[]}
+            projectsData={projectsData}
             projectsError={projectsError?.toString() ?? undefined}
             projectsLoading={projectsLoading}
           />
@@ -98,14 +98,14 @@ export const DefaultDashboardPage = () => {
           <ProjectCarouselCard
             title="Queued projects"
             filterStatus={(o: Projects) => o.status.toLowerCase() === 'on hold'}
-            projectsData={projectsData as unknown as Projects[]}
+            projectsData={projectsData}
             projectsError={projectsError?.toString() ?? undefined}
             projectsLoading={projectsLoading}
           />
         </Col>
         <Col xs={24} lg={8}>
           <NotificationsCard
-            data={notificationsData as unknown as Notifications[]}
+            data={notificationsData}
             error={notificationsError}
             loading={notificationsLoading}
           />

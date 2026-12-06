@@ -18,7 +18,7 @@ import {
   UserProfileDto,
 } from '../types/api/auth.types.ts';
 
-interface AuthContextType {
+export interface AuthContextType {
   user: UserProfileDto | null;
   isAuthenticated: boolean;
   isLoading: boolean;

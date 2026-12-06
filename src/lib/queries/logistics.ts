@@ -10,6 +10,7 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
 
@@ -171,17 +172,20 @@ export const useTruck = (id: string) => {
 
 export const useCreateTruck = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.trucks.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: truckKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateTruck = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<TruckDto> }) =>
@@ -192,17 +196,20 @@ export const useUpdateTruck = () => {
         queryKey: truckKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteTruck = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.trucks.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: truckKeys.all });
     },
+    onError: showError,
   });
 };
 
@@ -229,17 +236,20 @@ export const useDelivery = (id: string) => {
 
 export const useCreateDelivery = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.deliveries.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: deliveryKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateDelivery = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({
@@ -255,17 +265,20 @@ export const useUpdateDelivery = () => {
         queryKey: deliveryKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteDelivery = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.deliveries.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: deliveryKeys.all });
     },
+    onError: showError,
   });
 };
 
@@ -295,17 +308,20 @@ export const useDeliveryRequest = (id: string) => {
 
 export const useCreateDeliveryRequest = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.deliveryRequests.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: deliveryRequestKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateDeliveryRequest = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({
@@ -321,17 +337,20 @@ export const useUpdateDeliveryRequest = () => {
         queryKey: deliveryRequestKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteDeliveryRequest = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.deliveryRequests.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: deliveryRequestKeys.all });
     },
+    onError: showError,
   });
 };
 
@@ -358,17 +377,20 @@ export const useDeliveryAnalytic = (id: string) => {
 
 export const useCreateDeliveryAnalytic = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.analytics.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: deliveryAnalyticsKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateDeliveryAnalytic = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({
@@ -384,16 +406,19 @@ export const useUpdateDeliveryAnalytic = () => {
         queryKey: deliveryAnalyticsKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteDeliveryAnalytic = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: logisticsApi.analytics.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: deliveryAnalyticsKeys.all });
     },
+    onError: showError,
   });
 };

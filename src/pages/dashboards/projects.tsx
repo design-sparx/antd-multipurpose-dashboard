@@ -145,7 +145,7 @@ export const ProjectsDashboardPage = () => {
     error: projectsDataError,
     isLoading: projectsDataLoading,
   } = useProjects();
-  const projectsData = (projectsDataRaw ?? []) as unknown as Projects[];
+  const projectsData = projectsDataRaw ?? [];
 
   // Fetch clients data with proper typing
   const {
