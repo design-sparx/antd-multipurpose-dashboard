@@ -14,7 +14,7 @@ import {
   Typography,
 } from 'antd';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AppstoreOutlined,
   BgColorsOutlined,
@@ -53,6 +53,7 @@ import {
 } from '../../constants';
 import { useDesignStyle } from '../../hooks/useDesignStyle';
 import { useAuth } from '../../contexts';
+import { setRouterNavigate } from '../../services/api/apiClient';
 import './styles.css';
 const { Content } = Layout;
 
@@ -75,6 +76,13 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
   const [actionsOpen, setActionsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Expose react-router navigation to the API client so 401 responses redirect
+  // client-side (preserving `from`) instead of hard-reloading the window.
+  useEffect(() => {
+    setRouterNavigate(navigate);
+  }, [navigate]);
+
   const floatBtnRef = useRef(null);
   const { tokens, styleName } = useDesignStyle();
   const { user, logout } = useAuth();
@@ -133,98 +141,101 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
     },
   ];
 
-  const commandPaletteItems = [
-    {
-      key: 'dashboard-default',
-      label: 'Default Dashboard',
-      path: '/dashboards/default',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-projects',
-      label: 'Projects Dashboard',
-      path: '/dashboards/projects',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-ecommerce',
-      label: 'Ecommerce Dashboard',
-      path: '/dashboards/ecommerce',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-marketing',
-      label: 'Marketing Dashboard',
-      path: '/dashboards/marketing',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-social',
-      label: 'Social Dashboard',
-      path: '/dashboards/social',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-bidding',
-      label: 'Bidding Dashboard',
-      path: '/dashboards/bidding',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-learning',
-      label: 'Learning Dashboard',
-      path: '/dashboards/learning',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-logistics',
-      label: 'Logistics Dashboard',
-      path: '/dashboards/logistics',
-      category: 'Dashboards',
-    },
-    {
-      key: 'profile-details',
-      label: 'Profile Details',
-      path: '/user-profile/details',
-      category: 'Profile',
-    },
-    {
-      key: 'profile-settings',
-      label: 'Settings',
-      path: '/user-profile/settings',
-      category: 'Profile',
-    },
-    {
-      key: 'profile-security',
-      label: 'Security',
-      path: '/user-profile/security',
-      category: 'Profile',
-    },
-    {
-      key: 'corporate-about',
-      label: 'About',
-      path: '/corporate/about',
-      category: 'Corporate',
-    },
-    {
-      key: 'corporate-contact',
-      label: 'Contact',
-      path: '/corporate/contact',
-      category: 'Corporate',
-    },
-    {
-      key: 'corporate-pricing',
-      label: 'Pricing',
-      path: '/corporate/pricing',
-      category: 'Corporate',
-    },
-    {
-      key: 'corporate-faqs',
-      label: 'FAQs',
-      path: '/corporate/faqs',
-      category: 'Corporate',
-    },
-  ];
+  const commandPaletteItems = useMemo(
+    () => [
+      {
+        key: 'dashboard-default',
+        label: 'Default Dashboard',
+        path: '/dashboards/default',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-projects',
+        label: 'Projects Dashboard',
+        path: '/dashboards/projects',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-ecommerce',
+        label: 'Ecommerce Dashboard',
+        path: '/dashboards/ecommerce',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-marketing',
+        label: 'Marketing Dashboard',
+        path: '/dashboards/marketing',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-social',
+        label: 'Social Dashboard',
+        path: '/dashboards/social',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-bidding',
+        label: 'Bidding Dashboard',
+        path: '/dashboards/bidding',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-learning',
+        label: 'Learning Dashboard',
+        path: '/dashboards/learning',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-logistics',
+        label: 'Logistics Dashboard',
+        path: '/dashboards/logistics',
+        category: 'Dashboards',
+      },
+      {
+        key: 'profile-details',
+        label: 'Profile Details',
+        path: '/user-profile/details',
+        category: 'Profile',
+      },
+      {
+        key: 'profile-settings',
+        label: 'Settings',
+        path: '/user-profile/settings',
+        category: 'Profile',
+      },
+      {
+        key: 'profile-security',
+        label: 'Security',
+        path: '/user-profile/security',
+        category: 'Profile',
+      },
+      {
+        key: 'corporate-about',
+        label: 'About',
+        path: '/corporate/about',
+        category: 'Corporate',
+      },
+      {
+        key: 'corporate-contact',
+        label: 'Contact',
+        path: '/corporate/contact',
+        category: 'Corporate',
+      },
+      {
+        key: 'corporate-pricing',
+        label: 'Pricing',
+        path: '/corporate/pricing',
+        category: 'Corporate',
+      },
+      {
+        key: 'corporate-faqs',
+        label: 'FAQs',
+        path: '/corporate/faqs',
+        category: 'Corporate',
+      },
+    ],
+    []
+  );
 
   useEffect(() => {
     setCollapsed(isMobile);
@@ -253,24 +264,28 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
   // Compute header background based on design style
   // Surface styles: transparent until scrolled, then filled/blurred.
   // Native styles: always use the antd Layout.headerBg token (no override).
-  const headerBg = tokens
-    ? navFill
-      ? tokens.headerFilledBg
-      : 'none'
-    : undefined;
-  const headerBackdrop = tokens
-    ? navFill
-      ? tokens.headerFilledBackdrop
-      : 'none'
-    : undefined;
-  const headerShadow = tokens
-    ? navFill
-      ? tokens.headerFilledShadow
-      : 'none'
-    : 'none';
+  const { headerBg, headerBackdrop, headerShadow, layoutBg } = useMemo(() => {
+    const headerBg = tokens
+      ? navFill
+        ? tokens.headerFilledBg
+        : 'none'
+      : undefined;
+    const headerBackdrop = tokens
+      ? navFill
+        ? tokens.headerFilledBackdrop
+        : 'none'
+      : undefined;
+    const headerShadow = tokens
+      ? navFill
+        ? tokens.headerFilledShadow
+        : 'none'
+      : 'none';
 
-  // Neumorphic uses its own background for the whole layout
-  const layoutBg = styleName === 'neumorphic' ? tokens?.surfaceBg : undefined;
+    // Neumorphic uses its own background for the whole layout
+    const layoutBg = styleName === 'neumorphic' ? tokens?.surfaceBg : undefined;
+
+    return { headerBg, headerBackdrop, headerShadow, layoutBg };
+  }, [tokens, navFill, styleName]);
 
   const secondaryActions = (
     <Flex align="center" gap="small">

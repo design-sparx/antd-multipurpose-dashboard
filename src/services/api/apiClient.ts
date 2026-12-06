@@ -1,5 +1,3 @@
-/* eslint-disable */
-
 /**
  * API Client
  * Axios instance with request/response interceptors for authentication and error handling
@@ -20,6 +18,48 @@ import {
 } from './mockEndpointMapper';
 
 /**
+ * Mock mode is enabled by default (matches current behavior).
+ * Set VITE_USE_MOCK=false or VITE_USE_MOCK_DATA=false to use real API endpoints.
+ * Mock-only endpoints (notifications, session activity, timeline activity) always use mock data.
+ */
+const isMockMode = (): boolean => {
+  const useMock =
+    import.meta.env.VITE_USE_MOCK ?? import.meta.env.VITE_USE_MOCK_DATA;
+  return useMock !== 'false';
+};
+
+/**
+ * Client-side navigate reference, set by a component mounted inside the
+ * react-router tree (e.g. AppLayout). Used by the API client so a 401
+ * performs a client-side navigation instead of a hard window.location
+ * redirect, preserving the `from` location so users return after login.
+ */
+let routerNavigate:
+  | ((to: string, options?: { replace?: boolean; state?: unknown }) => void)
+  | null = null;
+
+/**
+ * Register the react-router navigate function with the API client.
+ */
+export const setRouterNavigate = (
+  navigate: (
+    to: string,
+    options?: { replace?: boolean; state?: unknown }
+  ) => void
+): void => {
+  routerNavigate = navigate;
+};
+
+const navigateToSignin = (): void => {
+  const from = window.location.pathname;
+  if (routerNavigate) {
+    routerNavigate('/auth/signin', { replace: true, state: { from } });
+  } else {
+    window.location.href = '/auth/signin';
+  }
+};
+
+/**
  * Create axios instance with default configuration
  */
 const apiClient: AxiosInstance = axios.create({
@@ -31,8 +71,9 @@ const apiClient: AxiosInstance = axios.create({
 
 /**
  * Request Interceptor
- * - Routes all requests to mock JSON files
- * - Adds authorization token to all requests
+ * - Routes requests to mock JSON files when mock mode is on
+ * - Falls back to real API base URL when mock mode is off
+ * - Mock-only endpoints always use mock data regardless of mode
  */
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
@@ -42,10 +83,12 @@ apiClient.interceptors.request.use(
     // Check if this is a mock-only endpoint (always use mock)
     const forceMock = isMockOnlyEndpoint(requestUrl);
 
-    // Convert to mock endpoint
-    const mockEndpoint = convertToMockEndpoint(requestUrl);
+    const useMock = isMockMode() || forceMock;
 
-    if (mockEndpoint || forceMock) {
+    if (useMock) {
+      // Convert to mock endpoint
+      const mockEndpoint = convertToMockEndpoint(requestUrl);
+
       // Update config to use mock endpoint
       config.url = mockEndpoint || requestUrl;
       config.baseURL = ''; // Clear base URL for mock files (served from public/)
@@ -58,10 +101,14 @@ apiClient.interceptors.request.use(
       return config;
     }
 
-    // Fallback: use the URL as-is (for any non-mapped endpoints)
-    config.baseURL = '';
-    if (config.headers) {
-      delete config.headers.Authorization;
+    // Real API mode: use configured base URL and include auth token
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+    if (apiBaseUrl) {
+      config.baseURL = apiBaseUrl;
+    }
+    const token = tokenStorage.getAccessToken();
+    if (token && config.headers) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
 
     return config;
@@ -95,7 +142,7 @@ apiClient.interceptors.response.use(
         if (!refreshToken) {
           // No refresh token, logout user
           tokenStorage.clearAuth();
-          window.location.href = '/auth/signin';
+          navigateToSignin();
           return Promise.reject(error);
         }
 
@@ -161,12 +208,24 @@ export const apiRequest = {
     return apiClient.get<T>(url, config).then((response) => response.data);
   },
 
-  post: <T>(url: string, data?: unknown, config?: AxiosRequestConfig): Promise<T> => {
-    return apiClient.post<T>(url, data, config).then((response) => response.data);
+  post: <T>(
+    url: string,
+    data?: unknown,
+    config?: AxiosRequestConfig
+  ): Promise<T> => {
+    return apiClient
+      .post<T>(url, data, config)
+      .then((response) => response.data);
   },
 
-  put: <T>(url: string, data?: unknown, config?: AxiosRequestConfig): Promise<T> => {
-    return apiClient.put<T>(url, data, config).then((response) => response.data);
+  put: <T>(
+    url: string,
+    data?: unknown,
+    config?: AxiosRequestConfig
+  ): Promise<T> => {
+    return apiClient
+      .put<T>(url, data, config)
+      .then((response) => response.data);
   },
 
   patch: <T>(
@@ -174,7 +233,9 @@ export const apiRequest = {
     data?: unknown,
     config?: AxiosRequestConfig
   ): Promise<T> => {
-    return apiClient.patch<T>(url, data, config).then((response) => response.data);
+    return apiClient
+      .patch<T>(url, data, config)
+      .then((response) => response.data);
   },
 
   delete: <T>(url: string, config?: AxiosRequestConfig): Promise<T> => {

@@ -26,7 +26,7 @@ import './styles.css';
 type Props = {
   data?: Tasks[];
   loading?: boolean;
-  error?: any;
+  error?: Error | null;
 } & CardProps;
 
 export const TasksListCard = ({ data, error, loading, ...others }: Props) => {

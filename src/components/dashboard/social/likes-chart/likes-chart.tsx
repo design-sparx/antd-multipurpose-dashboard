@@ -141,7 +141,7 @@ const ColumnChart = () => {
     //color: ['#1ca9e6', '#f88c24'],
   };
 
-  // @ts-ignore
+  // @ts-expect-error - Column chart config type mismatch with antd-charts
   return <Column {...config} />;
 };
 

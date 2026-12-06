@@ -9,6 +9,7 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
 
@@ -116,17 +117,20 @@ export const useClient = (id: string) => {
 
 export const useCreateClient = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: clientsApi.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: clientKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateClient = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<ClientDto> }) =>
@@ -137,16 +141,19 @@ export const useUpdateClient = () => {
         queryKey: clientKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteClient = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: clientsApi.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: clientKeys.all });
     },
+    onError: showError,
   });
 };

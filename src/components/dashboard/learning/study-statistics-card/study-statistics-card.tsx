@@ -56,7 +56,6 @@ const ColumnChart = ({ data }: ColumnChartProps) => {
     },
   };
 
-  // @ts-ignore
   return <Heatmap {...config} />;
 };
 

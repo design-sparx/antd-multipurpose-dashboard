@@ -12,7 +12,11 @@ const IconText = ({ icon, text }: { icon: React.FC; text: string }) => (
   </Space>
 );
 
-type Props = { data: any; loading?: boolean; error?: ReactNode } & CardProps;
+type Props = {
+  data: Array<{ title: string; content: string }>;
+  loading?: boolean;
+  error?: ReactNode;
+} & CardProps;
 
 export const BlogsListCard = ({ data, loading, error, ...others }: Props) => {
   return (
@@ -42,7 +46,7 @@ export const BlogsListCard = ({ data, loading, error, ...others }: Props) => {
           }}
           dataSource={data}
           loading={loading}
-          renderItem={(item: any) => (
+          renderItem={(item: { title: string; content: string }) => (
             <List.Item
               key={item.title}
               actions={[

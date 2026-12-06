@@ -9,6 +9,7 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
 
@@ -159,17 +160,20 @@ export const useProductCategories = () => {
 
 export const useCreateProduct = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: productsApi.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: productKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateProduct = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<ProductDto> }) =>
@@ -180,16 +184,19 @@ export const useUpdateProduct = () => {
         queryKey: productKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteProduct = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: productsApi.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: productKeys.all });
     },
+    onError: showError,
   });
 };

@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-// @ts-ignore - JSON import for Storybook
 import NotificationsData from '@mocks/Notifications.json';
 
 import { NotificationsCard } from './notifications-card';
@@ -32,7 +31,7 @@ export const Loading: Story = {
 
 export const Error: Story = {
   args: {
-    error: 'Error fetching items',
+    error: { message: 'Error fetching items' } as Error,
     style: { width: 500 },
   },
 };

@@ -30,7 +30,7 @@ import {
 import { ProjectsCard } from '../../components/dashboard/shared';
 import { NotificationsCard } from '../../components/notifications';
 import { useProjects, useNotifications } from '../../lib/queries';
-import { Projects, Notifications } from '../../types';
+import { Projects } from '../../types';
 import CountUp from 'react-countup';
 
 const ACTIVITY_DATA = [
@@ -206,7 +206,7 @@ const AnalyticsDashboard = () => {
                 {...stylesContext?.carouselProps}
                 {...CAROUSEL_PROPS}
               >
-                {(projectsData as unknown as Projects[])
+                {projectsData
                   .filter(
                     (o: Projects) => o.status.toLowerCase() === 'in progress'
                   )
@@ -242,13 +242,13 @@ const AnalyticsDashboard = () => {
                 {...stylesContext?.carouselProps}
                 {...CAROUSEL_PROPS}
               >
-                {(projectsData as unknown as Projects[])
+                {projectsData
                   .filter((o: Projects) => o.status.toLowerCase() === 'on hold')
                   .slice(0, 4)
                   .map((o: Projects) => (
                     <ProjectsCard
                       key={o.project_id}
-                      project={o as unknown as Projects}
+                      project={o}
                       size="small"
                       style={{ margin: '0 8px' }}
                     />
@@ -259,8 +259,8 @@ const AnalyticsDashboard = () => {
         </Col>
         <Col xs={24} lg={8}>
           <NotificationsCard
-            data={notificationsData as unknown as Notifications[]}
-            error={notificationsError?.toString()}
+            data={notificationsData}
+            error={notificationsError}
             loading={notificationsLoading}
           />
         </Col>

@@ -40,7 +40,7 @@ const PARENT_TABLE_COLUMNS: TableColumnsType<ParentDataType> = [
     key: 'total_marketing_source',
     render: (_) => {
       const social = _.toLowerCase();
-      let icon: any;
+      let icon: React.ComponentType<{ style?: React.CSSProperties }>;
 
       if (social.includes('facebook')) {
         icon = FacebookFilled;
@@ -66,25 +66,29 @@ const PARENT_TABLE_COLUMNS: TableColumnsType<ParentDataType> = [
     title: 'Impressions',
     dataIndex: 'total_impressions',
     key: 'total_marketing_impression',
-    render: (_: any) => <span>{numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => <span>{numberWithCommas(Number(_))}</span>,
   },
   {
     title: 'Cost',
     dataIndex: 'total_cost',
     key: 'total_marketing_cost',
-    render: (_: any) => <span>$ {numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => (
+      <span>$ {numberWithCommas(Number(_))}</span>
+    ),
   },
   {
     title: 'Revenue',
     dataIndex: 'total_revenue',
     key: 'marketing_revenue',
-    render: (_: any) => <span>$ {numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => (
+      <span>$ {numberWithCommas(Number(_))}</span>
+    ),
   },
   {
     title: 'Clicks',
     dataIndex: 'total_clicks',
     key: 'total_marketing_clicks',
-    render: (_: any) => <span>{numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => <span>{numberWithCommas(Number(_))}</span>,
   },
 ];
 
@@ -93,37 +97,41 @@ const CHILD_TABLE_COLUMNS: TableColumnsType<ExpandedDataType> = [
     title: 'Impressions',
     dataIndex: 'impressions',
     key: 'marketing_impression',
-    render: (_: any) => <span>{numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => <span>{numberWithCommas(Number(_))}</span>,
   },
   {
     title: 'Cost',
     dataIndex: 'cost',
     key: 'marketing_cost',
-    render: (_: any) => <span>$ {numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => (
+      <span>$ {numberWithCommas(Number(_))}</span>
+    ),
   },
   {
     title: 'Revenue',
     dataIndex: 'revenue',
     key: 'marketing_revenue',
-    render: (_: any) => <span>$ {numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => (
+      <span>$ {numberWithCommas(Number(_))}</span>
+    ),
   },
   {
     title: 'Clicks',
     dataIndex: 'clicks',
     key: 'marketing_clicks',
-    render: (_: any) => <span>{numberWithCommas(Number(_))}</span>,
+    render: (_: string | number) => <span>{numberWithCommas(Number(_))}</span>,
   },
   {
     title: 'Conversion rate',
     dataIndex: 'conversion_rate',
     key: 'conversion_rate',
-    render: (_: any) => <span>{_}%</span>,
+    render: (_: string | number) => <span>{_}%</span>,
   },
   {
     title: 'ROI',
     dataIndex: 'roi',
     key: 'marketing_roi',
-    render: (_: any) => <span>{_}%</span>,
+    render: (_: string | number) => <span>{_}%</span>,
   },
 ];
 

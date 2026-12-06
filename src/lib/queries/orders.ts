@@ -9,6 +9,7 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
 
@@ -153,35 +154,43 @@ export const useOrder = (id: string) => {
 
 export const useCreateOrder = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ordersApi.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: orderKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateOrder = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<OrderDto> }) =>
       ordersApi.update(id, data),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: orderKeys.all });
-      queryClient.invalidateQueries({ queryKey: orderKeys.detail(variables.id) });
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.detail(variables.id),
+      });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteOrder = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ordersApi.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: orderKeys.all });
     },
+    onError: showError,
   });
 };

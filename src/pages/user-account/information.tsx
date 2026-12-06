@@ -48,12 +48,12 @@ type BirthdayFieldType = {
 
 export const UserProfileInformationPage = () => {
   const context = useStylesContext();
-  const onFinish = (values: any) => {
+  const onFinish = (values: FieldType) => {
     console.log('Success:', values);
   };
 
-  const onFinishFailed = (errorInfo: any) => {
-    console.log('Failed:', errorInfo);
+  const onFinishFailed = () => {
+    console.log('Failed');
   };
 
   return (

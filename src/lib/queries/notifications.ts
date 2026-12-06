@@ -6,6 +6,7 @@
 import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
+import type { Notifications } from '../../types';
 
 // ==================== TYPES ====================
 
@@ -36,13 +37,13 @@ export const notificationKeys = {
 
 const notificationsApi = {
   getAll: () =>
-    apiRequest.get<NotificationDto[]>(API_ENDPOINTS.DASHBOARD.NOTIFICATIONS.LIST),
+    apiRequest.get<Notifications[]>(API_ENDPOINTS.DASHBOARD.NOTIFICATIONS.LIST),
 };
 
 // ==================== QUERY HOOKS ====================
 
 export const useNotifications = (
-  options?: UseQueryOptions<NotificationDto[]>
+  options?: UseQueryOptions<Notifications[]>
 ) => {
   return useQuery({
     queryKey: notificationKeys.all,
