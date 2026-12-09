@@ -19,7 +19,8 @@ export const timelineKeys = {
 // ==================== API FUNCTIONS ====================
 
 const timelineApi = {
-  getAll: () => apiRequest.get<ActivityTimeline[]>('../mocks/TimelineActivity.json'),
+  getAll: () =>
+    apiRequest.get<ActivityTimeline[]>('../mocks/TimelineActivity.json'),
 };
 
 // ==================== QUERY HOOKS ====================

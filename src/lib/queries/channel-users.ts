@@ -33,7 +33,9 @@ export const channelUserKeys = {
 
 const channelUsersApi = {
   getAll: () =>
-    apiRequest.get<ChannelUserDto[]>(API_ENDPOINTS.DASHBOARD.CHANNEL_USERS.LIST),
+    apiRequest.get<ChannelUserDto[]>(
+      API_ENDPOINTS.DASHBOARD.CHANNEL_USERS.LIST
+    ),
 };
 
 // ==================== QUERY HOOKS ====================

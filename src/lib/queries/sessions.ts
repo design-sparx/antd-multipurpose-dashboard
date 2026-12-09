@@ -20,7 +20,8 @@ export const sessionKeys = {
 
 const sessionsApi = {
   getAll: () => apiRequest.get<Session[]>('../mocks/SessionActivity.json'),
-  getById: (id: string) => apiRequest.get<Session>(`../mocks/SessionActivity/${id}.json`),
+  getById: (id: string) =>
+    apiRequest.get<Session>(`../mocks/SessionActivity/${id}.json`),
 };
 
 // ==================== QUERY HOOKS ====================

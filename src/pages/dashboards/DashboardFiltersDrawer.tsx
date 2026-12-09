@@ -1,4 +1,12 @@
-import { Button, Checkbox, DatePicker, Drawer, Flex, Slider, Typography } from 'antd';
+import {
+  Button,
+  Checkbox,
+  DatePicker,
+  Drawer,
+  Flex,
+  Slider,
+  Typography,
+} from 'antd';
 
 interface DashboardFiltersDrawerProps {
   filterOpen: boolean;

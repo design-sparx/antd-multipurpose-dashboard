@@ -33,7 +33,9 @@ export const countryOrderKeys = {
 
 const countryOrdersApi = {
   getAll: () =>
-    apiRequest.get<CountryOrderDto[]>(API_ENDPOINTS.DASHBOARD.COUNTRY_ORDERS.LIST),
+    apiRequest.get<CountryOrderDto[]>(
+      API_ENDPOINTS.DASHBOARD.COUNTRY_ORDERS.LIST
+    ),
 };
 
 // ==================== QUERY HOOKS ====================
