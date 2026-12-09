@@ -7,3 +7,4 @@ export * from './corporate';
 export * from './user-account';
 export * from './authentication';
 export * from './errors';
+export * from './docs';

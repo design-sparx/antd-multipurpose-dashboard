@@ -11,8 +11,10 @@ import {
   AppstoreAddOutlined,
   BarChartOutlined,
   BranchesOutlined,
+  BookOutlined,
   BugOutlined,
   DollarOutlined,
+  FileTextOutlined,
   FundProjectionScreenOutlined,
   GithubOutlined,
   HeartOutlined,
@@ -244,26 +246,45 @@ const items: MenuProps['items'] = [
   getItem('Help', 'section-help', null, [], 'group'),
 
   getItem(
-    <Link to={PATH_DOCS.productRoadmap} target="_blank">
+    <Link to={PATH_DOCS.external.productRoadmap} target="_blank">
       Roadmap
     </Link>,
     'product-roadmap',
     <ProductOutlined />
   ),
   getItem(
-    <Link to={PATH_DOCS.components} target="_blank">
-      Components
+    <Link to={PATH_DOCS.external.components} target="_blank">
+      Component Library (Storybook)
     </Link>,
     'components',
     <AppstoreAddOutlined />
   ),
   getItem(
-    <Link to={PATH_DOCS.help} target="_blank">
+    <Link to={PATH_DOCS.external.help} target="_blank">
       Documentation
     </Link>,
     'documentation',
     <SnippetsOutlined />
   ),
+
+  // ── DOCS (in-app) ──
+  getItem('Docs', 'section-docs', null, [], 'group'),
+  getItem(
+    <Link to={PATH_DOCS.index}>Examples &amp; Scenarios</Link>,
+    'docs-index',
+    <FileTextOutlined />
+  ),
+  getItem(
+    <Link to={PATH_DOCS.components}>Components</Link>,
+    'docs-components',
+    <AppstoreAddOutlined />
+  ),
+  getItem(
+    <Link to={PATH_DOCS.pages}>Page Scenarios</Link>,
+    'docs-pages',
+    <BookOutlined />
+  ),
+
   getItem(
     <Link to={PATH_GITHUB.repo} target="_blank">
       Give us a star

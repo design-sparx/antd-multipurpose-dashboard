@@ -121,7 +121,7 @@ export const GuestLayout = () => {
             {!isMobile ? (
               <>
                 <Flex gap="small">
-                  <Link to={PATH_DOCS.productRoadmap} target="_blank">
+                  <Link to={PATH_DOCS.external.productRoadmap} target="_blank">
                     <Button icon={<ProductOutlined />} type="link">
                       Product Roadmap
                     </Button>
@@ -229,7 +229,7 @@ export const GuestLayout = () => {
       >
         <>
           <Flex gap="small" vertical>
-            <Link to={PATH_DOCS.productRoadmap} target="_blank">
+            <Link to={PATH_DOCS.external.productRoadmap} target="_blank">
               <Button icon={<ProductOutlined />} type="link">
                 Roadmap
               </Button>

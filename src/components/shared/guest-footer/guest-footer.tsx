@@ -24,13 +24,13 @@ const PRODUCT_LINKS = [
   {
     key: 'help',
     label: 'Documentation',
-    href: PATH_DOCS.help,
+    href: PATH_DOCS.external.help,
     icon: <BookOutlined />,
   },
   {
     key: 'roadmap',
     label: 'Product Roadmap',
-    href: PATH_DOCS.productRoadmap,
+    href: PATH_DOCS.external.productRoadmap,
     icon: <RocketOutlined />,
   },
   {
