@@ -6,6 +6,7 @@ import {
   TasksChartCard,
   TasksListCard,
   WeeklyActivityCard,
+  HelpDrawer,
 } from '../../components';
 import { Button, Col, Row } from 'antd';
 import { FilterOutlined } from '@ant-design/icons';
@@ -17,6 +18,9 @@ import { ACTIVITY_DATA, CARD_PROPS, TASKS_DATA } from './default-data';
 import { DashboardFiltersDrawer } from './DashboardFiltersDrawer';
 import { ProjectCarouselCard } from './ProjectCarouselCard';
 import { StatCards } from './StatCards';
+import WeeklyActivityCardExample from '../../components/dashboard/default/weekly-activity-card/weekly-activity-card.example';
+import TasksChartCardExample from '../../components/dashboard/default/tasks-chart-card/tasks-chart-card.example';
+import NotificationsCardExample from '../../components/dashboard/default/notifications-card.example';
 
 export const DefaultDashboardPage = () => {
   const stylesContext = useStylesContext();
@@ -70,9 +74,21 @@ export const DefaultDashboardPage = () => {
 
         <Col xs={24} lg={12}>
           <WeeklyActivityCard data={ACTIVITY_DATA} />
+          <HelpDrawer
+            title="Weekly Activity Chart"
+            content={<WeeklyActivityCardExample />}
+            docsPath="/docs/components/weekly-activity-card"
+            analyticsLabel="tooltip-weekly-activity"
+          />
         </Col>
         <Col xs={24} lg={12}>
           <TasksChartCard data={TASKS_DATA} />
+          <HelpDrawer
+            title="Tasks Chart"
+            content={<TasksChartCardExample />}
+            docsPath="/docs/components/tasks-chart-card"
+            analyticsLabel="tooltip-tasks-chart"
+          />
         </Col>
 
         <Col span={24}>
@@ -108,6 +124,12 @@ export const DefaultDashboardPage = () => {
             data={notificationsData}
             error={notificationsError}
             loading={notificationsLoading}
+          />
+          <HelpDrawer
+            title="Notifications Card"
+            content={<NotificationsCardExample />}
+            docsPath="/docs/components/notifications-card"
+            analyticsLabel="tooltip-notifications-card"
           />
         </Col>
       </Row>
