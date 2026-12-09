@@ -4,21 +4,57 @@ import { Typography } from 'antd';
 import { trackEvent } from '../../utils/analytics';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import CardExample from '../../components/shared/card/card.example';
-import ContainerExample from '../../components/shared/container/container.example';
-import PageHeaderExample from '../../components/shared/page-header/page-header.example';
-import TimelineCardExample from '../../components/shared/timeline-card/timeline-card.example';
+import AccessibilityExample from '../../components/shared/accessibility/accessibility.example';
+import AdvancedTableExample from '../../components/shared/advanced-table/advanced-table.example';
 import AnnouncementsExample from '../../components/shared/announcements/announcements.example';
+import BackBtnExample from '../../components/shared/back-btn/back-btn.example';
+import CardExample from '../../components/shared/card/card.example';
+import CommandPaletteExample from '../../components/shared/command-palette/command-palette.example';
+import ContainerExample from '../../components/shared/container/container.example';
+import ErrorBoundaryExample from '../../components/shared/error-boundary/error-boundary.example';
+import ExportButtonExample from '../../components/shared/export-button/export-button.example';
+import FlexExample from '../../components/shared/flex/flex.example';
+import GuestFooterExample from '../../components/shared/guest-footer/guest-footer.example';
+import LanguageSwitcherExample from '../../components/shared/language-switcher/language-switcher.example';
+import LoaderExample from '../../components/shared/loader/loader.example';
 import LogoExample from '../../components/shared/logo/logo.example';
+import MobileTabBarExample from '../../components/shared/mobile-tab-bar/mobile-tab-bar.example';
+import MoreMenuExample from '../../components/shared/more-menu/more-menu.example';
+import NProgressExample from '../../components/shared/nprogress/nprogress.example';
+import OnboardingTourExample from '../../components/shared/onboarding-tour/onboarding-tour.example';
+import PageHeaderExample from '../../components/shared/page-header/page-header.example';
+import RecentReleasesExample from '../../components/shared/recent-releases/recent-releases.example';
+import RefreshBtnExample from '../../components/shared/refresh-btn/refresh-btn.example';
+import SkeletonLoaderExample from '../../components/shared/skeleton/skeleton-loader.example';
+import StyleSwitcherExample from '../../components/shared/style-switcher/style-switcher.example';
+import TimelineCardExample from '../../components/shared/timeline-card/timeline-card.example';
 import UserAvatarExample from '../../components/shared/user-avatar/user-avatar.example';
 
 const COMPONENT_EXAMPLES: Record<string, () => JSX.Element> = {
-  card: CardExample,
-  container: ContainerExample,
-  'page-header': PageHeaderExample,
-  'timeline-card': TimelineCardExample,
+  accessibility: AccessibilityExample,
+  'advanced-table': AdvancedTableExample,
   announcements: AnnouncementsExample,
+  'back-btn': BackBtnExample,
+  card: CardExample,
+  'command-palette': CommandPaletteExample,
+  container: ContainerExample,
+  'error-boundary': ErrorBoundaryExample,
+  'export-button': ExportButtonExample,
+  flex: FlexExample,
+  'guest-footer': GuestFooterExample,
+  'language-switcher': LanguageSwitcherExample,
+  loader: LoaderExample,
   logo: LogoExample,
+  'mobile-tab-bar': MobileTabBarExample,
+  'more-menu': MoreMenuExample,
+  nprogress: NProgressExample,
+  'onboarding-tour': OnboardingTourExample,
+  'page-header': PageHeaderExample,
+  'recent-releases': RecentReleasesExample,
+  'refresh-btn': RefreshBtnExample,
+  'skeleton-loader': SkeletonLoaderExample,
+  'style-switcher': StyleSwitcherExample,
+  'timeline-card': TimelineCardExample,
   'user-avatar': UserAvatarExample,
 };
 
