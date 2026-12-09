@@ -8,7 +8,7 @@ import './styles.css';
 type Props = {
   data?: Notifications[];
   loading?: boolean;
-  error?: any;
+  error?: Error | null;
 } & CardProps;
 
 export const NotificationsCard = ({

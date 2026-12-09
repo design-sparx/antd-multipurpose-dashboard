@@ -3,8 +3,6 @@ import {
   StopOutlined,
   CarOutlined,
   GroupOutlined,
-  HomeOutlined,
-  PieChartOutlined,
   ShoppingOutlined,
 } from '@ant-design/icons';
 import {
@@ -16,10 +14,19 @@ import {
   PageHeader,
   TruckListCard,
 } from '../../components';
-import { DASHBOARD_ITEMS } from '../../constants';
-import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { useDeliveries, useDeliveryAnalytics, useTrucks, useDeliveryRequests } from '../../lib/queries';
+import {
+  useDeliveries,
+  useDeliveryAnalytics,
+  useTrucks,
+  useDeliveryRequests,
+} from '../../lib/queries';
+import {
+  DeliveryAnalytics,
+  Truck,
+  TruckDelivery,
+  DeliveryRequest,
+} from '../../types';
 import { useStylesContext } from '../../contexts';
 
 const STATS = [
@@ -73,7 +80,8 @@ export const LogisticsDashboardPage = () => {
     isLoading: trucksDeliveryDataLoading,
     error: trucksDeliveryDataError,
   } = useDeliveries();
-  const trucksDeliveryData = trucksDeliveryDataRaw ?? [];
+  const trucksDeliveryData = (trucksDeliveryDataRaw ??
+    []) as unknown as TruckDelivery[];
 
   // Fetch delivery analytics data with proper typing
   const {
@@ -81,7 +89,8 @@ export const LogisticsDashboardPage = () => {
     isLoading: deliveryAnalyticsDataLoading,
     error: deliveryAnalyticsDataError,
   } = useDeliveryAnalytics();
-  const deliveryAnalyticsData = deliveryAnalyticsDataRaw ?? [];
+  const deliveryAnalyticsData = (deliveryAnalyticsDataRaw ??
+    []) as unknown as DeliveryAnalytics[];
 
   // Fetch trucks data with proper typing
   const {
@@ -89,7 +98,7 @@ export const LogisticsDashboardPage = () => {
     isLoading: trucksDataLoading,
     error: trucksDataError,
   } = useTrucks();
-  const trucksData = trucksDataRaw ?? [];
+  const trucksData = (trucksDataRaw ?? []) as unknown as Truck[];
 
   // Fetch truck delivery requests data with proper typing
   const {
@@ -97,44 +106,15 @@ export const LogisticsDashboardPage = () => {
     isLoading: trucksDeliveryRequestDataLoading,
     error: trucksDeliveryRequestDataError,
   } = useDeliveryRequests();
-  const trucksDeliveryRequestData = trucksDeliveryRequestDataRaw ?? [];
+  const trucksDeliveryRequestData = (trucksDeliveryRequestDataRaw ??
+    []) as unknown as DeliveryRequest[];
 
   return (
     <div>
       <Helmet>
         <title>Logistics | Antd Dashboard</title>
       </Helmet>
-      <PageHeader
-        title="logistics dashboard"
-        breadcrumbs={[
-          {
-            title: (
-              <>
-                <HomeOutlined />
-                <span>home</span>
-              </>
-            ),
-            path: '/',
-          },
-          {
-            title: (
-              <>
-                <PieChartOutlined />
-                <span>dashboards</span>
-              </>
-            ),
-            menu: {
-              items: DASHBOARD_ITEMS.map((d) => ({
-                key: d.title,
-                title: <Link to={d.path}>{d.title}</Link>,
-              })),
-            },
-          },
-          {
-            title: 'logistics',
-          },
-        ]}
-      />
+      <PageHeader title="logistics dashboard" />
       <Row {...stylesContext?.rowProps}>
         {STATS.map((s) => (
           <Col xs={24} sm={12} xl={6} key={s.title}>

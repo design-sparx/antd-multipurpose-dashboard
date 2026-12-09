@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-// @ts-ignore - JSON import for Storybook
 import PricingData from '@mocks/Pricing.json';
 
 import { PricingTable } from './pricing-table';

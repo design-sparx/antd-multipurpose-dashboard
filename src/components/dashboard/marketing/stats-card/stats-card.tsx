@@ -18,9 +18,7 @@ const ColumnChart = ({ data, color }: StatsColumnChartProps) => {
     data,
     color: brandColor,
     tooltip: {
-      customContent: function (x: any, data: any) {
-        return `NO.${x}: ${data[0]?.data?.y.toFixed(2)}`;
-      },
+      customContent: (title: string) => `NO.${title}`,
     },
   };
   return <TinyColumn {...config} />;

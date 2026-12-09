@@ -54,7 +54,7 @@ export const SignInPage = () => {
   const [error, setError] = useState<string | null>(null);
   const { message } = App.useApp();
 
-  const onFinish = async (values: any) => {
+  const onFinish = async (values: FieldType) => {
     setLoading(true);
     setError(null);
 
@@ -82,8 +82,8 @@ export const SignInPage = () => {
     }
   };
 
-  const onFinishFailed = (errorInfo: any) => {
-    console.log('Failed:', errorInfo);
+  const onFinishFailed = () => {
+    console.log('Failed');
   };
 
   return (

@@ -14,13 +14,7 @@ import {
 } from 'antd';
 import type { CardProps } from 'antd';
 import type { CarouselRef } from 'antd/es/carousel';
-import {
-  HomeOutlined,
-  PieChartOutlined,
-  FilterOutlined,
-} from '@ant-design/icons';
-import { DASHBOARD_ITEMS } from '../../constants';
-import { Link } from 'react-router-dom';
+import { FilterOutlined } from '@ant-design/icons';
 import { Helmet } from 'react-helmet-async';
 import { useStylesContext } from '../../contexts';
 import { PageHeader, Loader, Card } from '../../components/shared';
@@ -36,7 +30,7 @@ import {
 import { ProjectsCard } from '../../components/dashboard/shared';
 import { NotificationsCard } from '../../components/notifications';
 import { useProjects, useNotifications } from '../../lib/queries';
-import { Projects, Notifications } from '../../types';
+import { Projects } from '../../types';
 import CountUp from 'react-countup';
 
 const ACTIVITY_DATA = [
@@ -86,34 +80,6 @@ const AnalyticsDashboard = () => {
       </Helmet>
       <PageHeader
         title="analytics dashboard"
-        breadcrumbs={[
-          {
-            title: (
-              <>
-                <HomeOutlined />
-                <span>home</span>
-              </>
-            ),
-            path: '/',
-          },
-          {
-            title: (
-              <>
-                <PieChartOutlined />
-                <span>dashboards</span>
-              </>
-            ),
-            menu: {
-              items: DASHBOARD_ITEMS.map((d) => ({
-                key: d.title,
-                title: <Link to={d.path}>{d.title}</Link>,
-              })),
-            },
-          },
-          {
-            title: 'analytics',
-          },
-        ]}
         extra={[
           <Button
             key="filter"
@@ -240,7 +206,7 @@ const AnalyticsDashboard = () => {
                 {...stylesContext?.carouselProps}
                 {...CAROUSEL_PROPS}
               >
-                {(projectsData as unknown as Projects[])
+                {projectsData
                   .filter(
                     (o: Projects) => o.status.toLowerCase() === 'in progress'
                   )
@@ -276,13 +242,13 @@ const AnalyticsDashboard = () => {
                 {...stylesContext?.carouselProps}
                 {...CAROUSEL_PROPS}
               >
-                {(projectsData as unknown as Projects[])
+                {projectsData
                   .filter((o: Projects) => o.status.toLowerCase() === 'on hold')
                   .slice(0, 4)
                   .map((o: Projects) => (
                     <ProjectsCard
                       key={o.project_id}
-                      project={o as unknown as Projects}
+                      project={o}
                       size="small"
                       style={{ margin: '0 8px' }}
                     />
@@ -293,8 +259,8 @@ const AnalyticsDashboard = () => {
         </Col>
         <Col xs={24} lg={8}>
           <NotificationsCard
-            data={notificationsData as unknown as Notifications[]}
-            error={notificationsError?.toString()}
+            data={notificationsData}
+            error={notificationsError}
             loading={notificationsLoading}
           />
         </Col>

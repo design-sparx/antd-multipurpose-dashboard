@@ -1,0 +1,3583 @@
+// Ant.D Theme
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider, theme } from 'antd';
+
+export default () => {
+  const configProps = { theme: { algorithm: theme.defaultAlgorithm, components: {
+    Layout: {
+      bodyBg: '#f5f8ff',
+      footerBg: '#f5f8ff',
+      headerBg: '#ffffff',
+      headerColor: 'rgba(0, 0, 0, 0.88)',
+      siderBg: '#ffffff',
+      triggerBg: '#f0f5ff',
+      triggerColor: 'rgba(0, 0, 0, 0.88)',
+    },
+    Menu: {
+      activeBarBorderWidth: 0,
+      itemBg: 'transparent',
+      subMenuItemBg: 'transparent',
+    },
+    Button: {},
+    Alert: {},
+    Modal: {},
+    Card: {},
+    Tooltip: {},
+    Checkbox: {},
+    Radio: {},
+    Select: {},
+    Input: {},
+    Switch: {},
+    Progress: {
+      circleTextColor: 'rgba(0, 0, 0, 0.88)',
+      defaultColor: '#1677FF',
+      remainingColor: 'rgba(0, 0, 0, 0.06)',
+    },
+    Steps: {},
+    Slider: {},
+    ColorPicker: {},
+    Notification: {},
+  } } };
+  return (
+    <ConfigProvider {...configProps}>
+      {/* Your App */}
+    </ConfigProvider>
+  );
+};
+
+/// MUI Theme
+
+// ========== muiTheme.ts ==========
+
+import { useMemo } from 'react';
+import { raf } from '@rc-component/util';
+import { theme } from 'antd';
+import type { ConfigProviderProps, GetProp } from 'antd';
+import { createStyles } from 'antd-style';
+import { clsx } from 'clsx';
+
+type WaveConfig = GetProp<ConfigProviderProps, 'wave'>;
+
+const createHolder = (node: HTMLElement) => {
+  const { borderWidth } = getComputedStyle(node);
+  const borderWidthNum = Number.parseInt(borderWidth, 10);
+
+  const div = document.createElement('div');
+  div.style.position = 'absolute';
+  div.style.inset = `-${borderWidthNum}px`;
+  div.style.borderRadius = 'inherit';
+  div.style.background = 'transparent';
+  div.style.zIndex = '999';
+  div.style.pointerEvents = 'none';
+  div.style.overflow = 'hidden';
+  node.appendChild(div);
+
+  return div;
+};
+
+const createDot = (holder: HTMLElement, color: string, left: number, top: number, size = 0) => {
+  const dot = document.createElement('div');
+  dot.style.position = 'absolute';
+  dot.style.insetInlineStart = `${left}px`;
+  dot.style.top = `${top}px`;
+  dot.style.width = `${size}px`;
+  dot.style.height = `${size}px`;
+  dot.style.borderRadius = '50%';
+  dot.style.background = color;
+  dot.style.transform = 'translate3d(-50%, -50%, 0)';
+  dot.style.transition = 'all 375ms cubic-bezier(0.0, 0, 0.2, 1)';
+  holder.appendChild(dot);
+  return dot;
+};
+
+const showInsetEffect: WaveConfig['showEffect'] = (node, { event, component }) => {
+  if (component !== 'Button') {
+    return;
+  }
+
+  const holder = createHolder(node);
+  const rect = holder.getBoundingClientRect();
+  const dot = createDot(
+    holder,
+    'rgba(255, 255, 255, 0.55)',
+    event.clientX - rect.left,
+    event.clientY - rect.top,
+  );
+
+  raf(() => {
+    dot.ontransitionend = () => {
+      holder.remove();
+    };
+
+    dot.style.width = '200px';
+    dot.style.height = '200px';
+    dot.style.opacity = '0';
+  });
+};
+
+const useStyles = createStyles(({ css }) => ({
+  buttonRoot: css({
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    letterSpacing: 0,
+  }),
+  buttonMinWidth: css({
+    minWidth: 64,
+  }),
+  buttonLarge: css({
+    fontSize: 15,
+  }),
+  buttonSmall: css({
+    fontSize: 13,
+  }),
+  buttonMiddle: css({
+    fontSize: 14,
+  }),
+  buttonEmphasis: css({
+    fontWeight: 500,
+    lineHeight: 1.75,
+  }),
+  buttonUppercase: css({
+    textTransform: 'uppercase',
+  }),
+  buttonDashed: css({
+    borderStyle: 'solid',
+    borderColor: 'rgba(25, 118, 210, 0.5)',
+    color: '#1976d2',
+  }),
+  buttonDangerText: css({
+    color: '#d32f2f',
+  }),
+  buttonDangerSolid: css({
+    backgroundColor: '#d32f2f',
+    borderColor: '#d32f2f',
+    color: '#fff',
+  }),
+  buttonIcon: css({
+    fontSize: 18,
+  }),
+  buttonIconLarge: css({
+    fontSize: 22,
+  }),
+  cardRoot: css({
+    boxShadow:
+      '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12) !important',
+  }),
+  inputRoot: css({
+    borderColor: 'rgba(0, 0, 0, 0.23)',
+    borderRadius: 4,
+    boxShadow: 'none',
+  }),
+  inputRootError: css({
+    borderColor: '#d32f2f',
+  }),
+  inputElement: css({
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    fontSize: 14,
+    color: 'rgba(0, 0, 0, 0.87)',
+    lineHeight: 1.4375,
+  }),
+  inputElementSmall: css({
+    lineHeight: '32px',
+  }),
+  inputNumberRoot: css({
+    borderColor: 'rgba(0, 0, 0, 0.23)',
+    borderRadius: 4,
+    boxShadow: 'none',
+    fontSize: 14,
+    lineHeight: 1.43,
+  }),
+  fieldRoot: css({
+    borderColor: 'rgba(0, 0, 0, 0.23)',
+    borderRadius: 4,
+    boxShadow: 'none',
+  }),
+  fieldInput: css({
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    fontSize: 14,
+    color: 'rgba(0, 0, 0, 0.87)',
+  }),
+  selectRoot: css({
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+  }),
+  selectPopupRoot: css({
+    borderRadius: 4,
+    boxShadow:
+      '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+    paddingBlock: 8,
+  }),
+  popupRoot: css({
+    borderRadius: 4,
+    boxShadow:
+      '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+  }),
+  pickerPopupRoot: css({
+    borderRadius: 4,
+    filter: 'none',
+    boxShadow: 'none',
+  }),
+  modalRoot: css({
+    boxShadow: 'none',
+  }),
+  modalContainer: css({
+    backgroundColor: '#fff',
+    borderRadius: 4,
+  }),
+  modalContainerOpen: css({
+    boxShadow:
+      '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+  }),
+  modalContainerClosed: css({
+    boxShadow:
+      '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+  }),
+  modalMask: css({
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  }),
+  alertRoot: css({
+    borderRadius: 4,
+    borderColor: 'transparent',
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    fontSize: 14,
+    lineHeight: 1.43,
+  }),
+  alertSuccess: css({
+    color: 'rgb(30, 70, 32)',
+    backgroundColor: 'rgb(237, 247, 237)',
+  }),
+  alertWarning: css({
+    color: 'rgb(102, 60, 0)',
+    backgroundColor: 'rgb(255, 244, 229)',
+  }),
+  alertError: css({
+    color: 'rgb(95, 33, 32)',
+    backgroundColor: 'rgb(253, 237, 237)',
+  }),
+  alertInfo: css({
+    color: 'rgb(1, 67, 97)',
+    backgroundColor: 'rgb(229, 246, 253)',
+  }),
+  alertTitle: css({
+    color: 'inherit',
+    fontWeight: 500,
+  }),
+  alertDescription: css({
+    color: 'inherit',
+  }),
+  colorPickerRoot: css({
+    borderColor: 'rgba(0, 0, 0, 0.23)',
+    borderRadius: 4,
+    height: 36,
+    minHeight: 36,
+    fontSize: 14,
+    lineHeight: '20px',
+  }),
+  colorPickerBody: css({
+    flex: '0 0 28px',
+    width: 28,
+    height: 28,
+    minWidth: 28,
+    borderRadius: 2,
+    boxShadow: 'inset 0 0 0 1px rgba(0, 0, 0, 0.12)',
+  }),
+  colorPickerContent: css({
+    borderRadius: 2,
+  }),
+  colorPickerPopupRoot: css({
+    borderRadius: 4,
+    filter:
+      'drop-shadow(0px 5px 5px rgba(0,0,0,0.2)) drop-shadow(0px 8px 10px rgba(0,0,0,0.14)) drop-shadow(0px 3px 14px rgba(0,0,0,0.12))',
+    boxShadow: 'none',
+  }),
+  colorPickerDescription: css({
+    marginInlineStart: 8,
+    marginInlineEnd: 8,
+    color: 'rgba(0, 0, 0, 0.87)',
+    fontSize: 14,
+    lineHeight: '20px',
+  }),
+  progressLine: css({
+    height: 4,
+  }),
+  notificationRoot: css({
+    borderRadius: 4,
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+  }),
+  notificationTitle: css({
+    fontSize: 16,
+    fontWeight: 500,
+    lineHeight: 1.5,
+    color: 'rgba(0, 0, 0, 0.87)',
+  }),
+  notificationDescription: css({
+    color: 'rgba(0, 0, 0, 0.6)',
+    lineHeight: 1.43,
+  }),
+  otpInput: css({
+    width: 36,
+    height: 36,
+    borderColor: 'rgba(0, 0, 0, 0.23)',
+    borderRadius: 4,
+    backgroundColor: '#fff',
+    color: 'rgba(0, 0, 0, 0.87)',
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    fontSize: 14,
+    lineHeight: '20px',
+  }),
+  messageRoot: css({
+    borderRadius: 4,
+    backgroundColor: '#212121',
+    color: '#fff',
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+  }),
+  tooltipRoot: css({
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+  }),
+  tooltipContainer: css({
+    minHeight: 0,
+    padding: '4px 8px',
+    borderRadius: 4,
+    backgroundColor: 'rgba(97, 97, 97, 0.92)',
+    color: '#fff',
+    fontSize: 11,
+    lineHeight: '16px',
+    boxShadow: 'none',
+  }),
+  popoverRoot: css({
+    borderRadius: 4,
+    filter:
+      'drop-shadow(0px 2px 1px rgba(0,0,0,0.2)) drop-shadow(0px 1px 1px rgba(0,0,0,0.14)) drop-shadow(0px 1px 3px rgba(0,0,0,0.12))',
+    boxShadow: 'none',
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+  }),
+  popoverContainer: css({
+    padding: 16,
+    borderRadius: 4,
+    backgroundColor: '#fff',
+    boxShadow: 'none',
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    fontSize: 14,
+    lineHeight: 1.43,
+  }),
+  popoverTitle: css({
+    padding: 0,
+    borderBottom: 0,
+    fontSize: 16,
+    fontWeight: 500,
+  }),
+  popoverContent: css({
+    padding: 0,
+  }),
+  popconfirmContainer: css({
+    borderRadius: 4,
+    backgroundColor: '#fff',
+    boxShadow: 'none',
+  }),
+  layoutRoot: css({
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    color: 'rgba(0, 0, 0, 0.87)',
+    backgroundColor: '#fff',
+  }),
+  tagRoot: css({
+    borderRadius: 11,
+  }),
+  appRoot: css({
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    color: 'rgba(0, 0, 0, 0.87)',
+  }),
+}));
+
+const useMuiTheme = () => {
+  const { styles } = useStyles();
+
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      popupMatchSelectWidth: false,
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorPrimary: '#1976d2',
+          colorSuccess: '#2e7d32',
+          colorWarning: '#ed6c02',
+          colorError: '#d32f2f',
+          colorInfo: '#0288d1',
+          colorLink: '#1976d2',
+          colorLinkHover: '#42a5f5',
+          colorLinkActive: '#1565c0',
+
+          colorTextBase: '#000',
+          colorBgBase: '#fff',
+          colorText: 'rgba(0, 0, 0, 0.87)',
+          colorTextSecondary: 'rgba(0, 0, 0, 0.6)',
+          colorTextTertiary: 'rgba(0, 0, 0, 0.38)',
+          colorTextQuaternary: 'rgba(0, 0, 0, 0.26)',
+          colorTextDisabled: 'rgba(0, 0, 0, 0.38)',
+          colorTextPlaceholder: 'rgba(0, 0, 0, 0.38)',
+          colorTextHeading: 'rgba(0, 0, 0, 0.87)',
+          colorTextLabel: 'rgba(0, 0, 0, 0.6)',
+          colorTextDescription: 'rgba(0, 0, 0, 0.6)',
+          colorTextLightSolid: '#fff',
+          colorIcon: 'rgba(0, 0, 0, 0.54)',
+          colorIconHover: 'rgba(0, 0, 0, 0.87)',
+          colorBgContainer: '#fff',
+          colorBgElevated: '#fff',
+          colorBgLayout: '#fff',
+          colorBgSpotlight: 'rgba(97, 97, 97, 0.92)',
+          colorBgMask: 'rgba(0, 0, 0, 0.5)',
+          colorBgContainerDisabled: 'rgba(0, 0, 0, 0.12)',
+          colorBgTextHover: 'rgba(0, 0, 0, 0.04)',
+          colorBgTextActive: 'rgba(0, 0, 0, 0.08)',
+          colorBorder: 'rgba(0, 0, 0, 0.12)',
+          colorBorderSecondary: 'rgba(0, 0, 0, 0.12)',
+          colorSplit: 'rgba(0, 0, 0, 0.12)',
+          colorFill: 'rgba(0, 0, 0, 0.12)',
+          colorFillSecondary: 'rgba(0, 0, 0, 0.08)',
+          colorFillTertiary: 'rgba(0, 0, 0, 0.04)',
+          colorFillQuaternary: '#f5f5f5',
+          colorFillContent: 'rgba(0, 0, 0, 0.04)',
+          colorFillContentHover: 'rgba(0, 0, 0, 0.08)',
+          colorFillAlter: '#f5f5f5',
+          colorHighlight: '#d32f2f',
+
+          colorPrimaryBg: '#e3f2fd',
+          colorPrimaryBgHover: '#bbdefb',
+          colorPrimaryBorder: '#90caf9',
+          colorPrimaryBorderHover: '#64b5f6',
+          colorPrimaryHover: '#42a5f5',
+          colorPrimaryActive: '#1565c0',
+          colorPrimaryText: '#1976d2',
+          colorPrimaryTextHover: '#42a5f5',
+          colorPrimaryTextActive: '#1565c0',
+          colorSuccessBg: '#e8f5e9',
+          colorSuccessBgHover: '#c8e6c9',
+          colorSuccessBorder: '#a5d6a7',
+          colorSuccessBorderHover: '#81c784',
+          colorSuccessHover: '#4caf50',
+          colorSuccessActive: '#1b5e20',
+          colorSuccessText: '#2e7d32',
+          colorSuccessTextHover: '#4caf50',
+          colorSuccessTextActive: '#1b5e20',
+          colorWarningBg: '#fff3e0',
+          colorWarningBgHover: '#ffe0b2',
+          colorWarningBorder: '#ffcc80',
+          colorWarningBorderHover: '#ffb74d',
+          colorWarningHover: '#ff9800',
+          colorWarningActive: '#e65100',
+          colorWarningText: '#ed6c02',
+          colorWarningTextHover: '#ff9800',
+          colorWarningTextActive: '#e65100',
+          colorErrorBg: '#ffebee',
+          colorErrorBgHover: '#ffcdd2',
+          colorErrorBorder: '#ef9a9a',
+          colorErrorBorderHover: '#e57373',
+          colorErrorHover: '#ef5350',
+          colorErrorActive: '#c62828',
+          colorErrorText: '#d32f2f',
+          colorErrorTextHover: '#ef5350',
+          colorErrorTextActive: '#c62828',
+          colorInfoBg: '#e1f5fe',
+          colorInfoBgHover: '#b3e5fc',
+          colorInfoBorder: '#81d4fa',
+          colorInfoBorderHover: '#4fc3f7',
+          colorInfoHover: '#03a9f4',
+          colorInfoActive: '#01579b',
+          colorInfoText: '#0288d1',
+          colorInfoTextHover: '#03a9f4',
+          colorInfoTextActive: '#01579b',
+
+          controlHeight: 32,
+          controlHeightSM: 24,
+          controlHeightLG: 40,
+          controlPaddingHorizontal: 14,
+          controlPaddingHorizontalSM: 8,
+          controlItemBgHover: 'rgba(0, 0, 0, 0.04)',
+          controlItemBgActive: 'rgba(25, 118, 210, 0.08)',
+          controlItemBgActiveHover: 'rgba(25, 118, 210, 0.12)',
+          controlOutline: 'rgba(25, 118, 210, 0.12)',
+          controlOutlineWidth: 2,
+          colorErrorOutline: 'rgba(211, 47, 47, 0.12)',
+          colorWarningOutline: 'rgba(237, 108, 2, 0.12)',
+
+          fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+          fontFamilyCode: 'Consolas, "Liberation Mono", Menlo, Courier, monospace',
+          fontSize: 14,
+          fontSizeSM: 12,
+          fontSizeLG: 16,
+          fontSizeXL: 20,
+          lineHeight: 1.43,
+          lineHeightSM: 1.66,
+          lineHeightLG: 1.5,
+          fontWeightStrong: 500,
+
+          lineWidth: 1,
+          lineType: 'solid',
+          borderRadius: 4,
+          borderRadiusXS: 1,
+          borderRadiusSM: 2,
+          borderRadiusLG: 4,
+          borderRadiusOuter: 4,
+          sizeUnit: 4,
+          sizeStep: 4,
+          sizePopupArrow: 8,
+
+          paddingXXS: 4,
+          paddingXS: 8,
+          paddingSM: 12,
+          padding: 16,
+          paddingMD: 16,
+          paddingLG: 24,
+          paddingXL: 32,
+          paddingContentHorizontal: 16,
+          paddingContentHorizontalLG: 24,
+          paddingContentVertical: 8,
+          paddingContentVerticalLG: 12,
+          marginXXS: 4,
+          marginXS: 8,
+          marginSM: 12,
+          margin: 16,
+          marginMD: 16,
+          marginLG: 24,
+          marginXL: 32,
+
+          boxShadow:
+            '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+          boxShadowSecondary:
+            '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+          boxShadowTertiary:
+            '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+          dropShadowPopover: 'none',
+
+          motionEaseInOut: 'cubic-bezier(0.4, 0, 0.2, 1)',
+          motionEaseOut: 'cubic-bezier(0.0, 0, 0.2, 1)',
+          motionEaseIn: 'cubic-bezier(0.4, 0, 1, 1)',
+          motionDurationFast: '150ms',
+          motionDurationMid: '200ms',
+          motionDurationSlow: '300ms',
+          zIndexBase: 0,
+          zIndexPopupBase: 1300,
+        },
+        components: {
+          Alert: {
+            defaultPadding: '6px 16px',
+            withDescriptionPadding: '16px',
+            borderRadiusLG: 4,
+          },
+          Anchor: {
+            colorPrimary: '#1976d2',
+            colorText: 'rgba(0, 0, 0, 0.6)',
+          },
+          Avatar: {
+            containerSize: 40,
+            containerSizeLG: 56,
+            containerSizeSM: 32,
+            textFontSize: 20,
+            textFontSizeLG: 24,
+            textFontSizeSM: 14,
+          },
+          Badge: {
+            indicatorHeight: 20,
+            indicatorHeightSM: 14,
+            dotSize: 8,
+            textFontSize: 12,
+            textFontSizeSM: 10,
+            colorBgContainer: '#d32f2f',
+            colorError: '#d32f2f',
+            colorSuccess: '#2e7d32',
+            colorWarning: '#ed6c02',
+            colorInfo: '#1976d2',
+          },
+          Breadcrumb: {
+            itemColor: 'rgba(0, 0, 0, 0.6)',
+            lastItemColor: 'rgba(0, 0, 0, 0.87)',
+            linkColor: 'rgba(0, 0, 0, 0.6)',
+            linkHoverColor: 'rgba(0, 0, 0, 0.87)',
+            separatorColor: 'rgba(0, 0, 0, 0.38)',
+          },
+          Button: {
+            controlHeight: 36,
+            controlHeightSM: 30,
+            controlHeightLG: 40,
+            fontWeight: 500,
+            iconGap: 8,
+            primaryColor: '#fff',
+            primaryShadow:
+              '0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12)',
+            defaultShadow: 'none',
+            dangerColor: '#fff',
+            dangerShadow:
+              '0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12)',
+            textTextColor: '#1976d2',
+            textTextHoverColor: '#1976d2',
+            textTextActiveColor: '#1565c0',
+            textHoverBg: 'rgba(25, 118, 210, 0.04)',
+            linkHoverBg: 'rgba(25, 118, 210, 0.04)',
+            paddingInline: 16,
+            paddingInlineSM: 10,
+            paddingInlineLG: 22,
+            paddingBlock: 6,
+            paddingBlockSM: 4,
+            paddingBlockLG: 7,
+            contentFontSize: 14,
+            contentFontSizeSM: 13,
+            contentFontSizeLG: 15,
+            contentLineHeight: 1.75,
+            contentLineHeightSM: 1.75,
+            contentLineHeightLG: 1.75,
+            onlyIconSize: 18,
+            onlyIconSizeSM: 18,
+            onlyIconSizeLG: 22,
+            borderRadius: 4,
+            borderRadiusSM: 4,
+            borderRadiusLG: 4,
+          },
+          Calendar: {
+            fullBg: '#fff',
+            fullPanelBg: '#fff',
+            itemActiveBg: 'rgba(25, 118, 210, 0.08)',
+            colorPrimary: '#1976d2',
+          },
+          Card: {
+            headerBg: '#fff',
+            headerFontSize: 16,
+            headerFontSizeSM: 14,
+            headerHeight: 48,
+            headerHeightSM: 40,
+            headerPadding: 16,
+            headerPaddingSM: 12,
+            bodyPadding: 16,
+            bodyPaddingSM: 12,
+            actionsBg: '#fff',
+            extraColor: 'rgba(0, 0, 0, 0.6)',
+            borderRadiusLG: 4,
+          },
+          Cascader: {
+            optionSelectedBg: 'rgba(25, 118, 210, 0.08)',
+            optionSelectedColor: 'rgba(0, 0, 0, 0.87)',
+            optionSelectedFontWeight: 400,
+            optionPadding: '6px 16px',
+            optionFontSize: 14,
+            optionLineHeight: 1.5,
+            optionHeight: 36,
+            controlItemBgHover: 'rgba(0, 0, 0, 0.04)',
+          },
+          Checkbox: {
+            colorPrimary: '#1976d2',
+            colorPrimaryHover: '#1976d2',
+            colorBorder: 'rgba(0, 0, 0, 0.54)',
+            borderRadiusSM: 2,
+          },
+          Collapse: {
+            headerBg: '#fff',
+            contentBg: '#fff',
+            headerPadding: '12px 16px',
+            contentPadding: '16px',
+            borderRadiusLG: 4,
+          },
+          ColorPicker: {
+            colorBgElevated: '#fff',
+            colorBorder: 'rgba(0, 0, 0, 0.23)',
+            colorPrimaryHover: 'rgba(0, 0, 0, 0.87)',
+            controlOutline: 'transparent',
+            controlOutlineWidth: 0,
+            borderRadius: 4,
+            controlHeight: 36,
+            controlHeightSM: 36,
+            controlHeightLG: 40,
+            fontSize: 14,
+            fontSizeSM: 14,
+            lineHeightSM: 1.43,
+            boxShadowSecondary: 'none',
+          },
+          DatePicker: {
+            activeBorderColor: '#1976d2',
+            hoverBorderColor: 'rgba(0, 0, 0, 0.87)',
+            activeShadow: 'none',
+            cellActiveWithRangeBg: 'rgba(25, 118, 210, 0.08)',
+            cellHoverWithRangeBg: 'rgba(25, 118, 210, 0.04)',
+            addonBg: '#fff',
+            borderRadius: 4,
+            controlHeight: 36,
+            controlHeightSM: 36,
+            controlHeightLG: 40,
+            colorBorder: 'rgba(0, 0, 0, 0.23)',
+            inputFontSize: 14,
+            inputFontSizeLG: 16,
+            inputFontSizeSM: 14,
+            boxShadowSecondary:
+              '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+          },
+          Descriptions: {
+            labelBg: '#f5f5f5',
+            titleMarginBottom: 16,
+            itemPaddingBottom: 12,
+          },
+          Divider: {
+            colorSplit: 'rgba(0, 0, 0, 0.12)',
+            textPaddingInline: 16,
+          },
+          Drawer: {
+            zIndexPopup: 1200,
+            colorBgElevated: '#fff',
+            boxShadowDrawerLeft:
+              '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+            boxShadowDrawerRight:
+              '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+            boxShadowDrawerUp:
+              '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+            boxShadowDrawerDown:
+              '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+            footerPaddingBlock: 8,
+            footerPaddingInline: 16,
+          },
+          Dropdown: {
+            controlItemBgHover: 'rgba(0, 0, 0, 0.04)',
+            controlItemBgActive: 'rgba(25, 118, 210, 0.08)',
+            paddingBlock: 8,
+            borderRadiusLG: 4,
+            boxShadowSecondary:
+              '0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)',
+            zIndexPopup: 1500,
+          },
+          Empty: {
+            colorTextDescription: 'rgba(0, 0, 0, 0.6)',
+          },
+          FloatButton: {
+            colorBgElevated: '#1976d2',
+            colorTextLightSolid: '#fff',
+            borderRadiusLG: 28,
+          },
+          Form: {
+            labelColor: 'rgba(0, 0, 0, 0.6)',
+            labelFontSize: 14,
+            itemMarginBottom: 24,
+            verticalLabelPadding: '0 0 8px',
+          },
+          Image: {
+            previewOperationColor: '#fff',
+            previewOperationColorDisabled: 'rgba(255, 255, 255, 0.5)',
+            zIndexPopup: 1300,
+          },
+          Input: {
+            controlHeight: 36,
+            controlHeightSM: 36,
+            controlHeightLG: 40,
+            activeShadow: 'none',
+            hoverBorderColor: 'rgba(0, 0, 0, 0.87)',
+            activeBorderColor: '#1976d2',
+            errorActiveShadow: 'none',
+            warningActiveShadow: 'none',
+            paddingInline: 14,
+            paddingInlineSM: 10,
+            paddingInlineLG: 14,
+            paddingBlock: 5,
+            paddingBlockSM: 3,
+            paddingBlockLG: 8,
+            addonBg: '#f5f5f5',
+            inputFontSize: 14,
+            inputFontSizeLG: 16,
+            inputFontSizeSM: 14,
+            borderRadius: 4,
+          },
+          InputNumber: {
+            controlHeight: 36,
+            controlHeightSM: 36,
+            controlHeightLG: 40,
+            activeShadow: 'none',
+            hoverBorderColor: 'rgba(0, 0, 0, 0.87)',
+            activeBorderColor: '#1976d2',
+            errorActiveShadow: 'none',
+            warningActiveShadow: 'none',
+            inputFontSize: 14,
+            inputFontSizeLG: 16,
+            inputFontSizeSM: 14,
+            paddingInline: 14,
+            paddingInlineSM: 10,
+            paddingInlineLG: 14,
+            paddingBlock: 5,
+            paddingBlockSM: 3,
+            paddingBlockLG: 8,
+            addonBg: '#f5f5f5',
+            handleHoverColor: '#1976d2',
+            handleActiveBg: 'rgba(0, 0, 0, 0.08)',
+            borderRadius: 4,
+          },
+          Layout: {
+            bodyBg: '#fff',
+            footerBg: '#fff',
+            headerBg: '#fff',
+            headerHeight: 64,
+            headerPadding: '0 24px',
+            headerColor: 'rgba(0, 0, 0, 0.87)',
+            siderBg: '#fff',
+            triggerBg: '#f5f5f5',
+            triggerColor: 'rgba(0, 0, 0, 0.87)',
+            lightSiderBg: '#fff',
+            lightTriggerBg: '#f5f5f5',
+            lightTriggerColor: 'rgba(0, 0, 0, 0.87)',
+          },
+          List: {
+            itemPadding: '8px 16px',
+            itemPaddingSM: '6px 16px',
+            itemPaddingLG: '12px 24px',
+          },
+          Mentions: {
+            activeShadow: 'none',
+            hoverBorderColor: 'rgba(0, 0, 0, 0.87)',
+            activeBorderColor: '#1976d2',
+            errorActiveShadow: 'none',
+            warningActiveShadow: 'none',
+            paddingInline: 14,
+            paddingBlock: 5,
+            borderRadius: 4,
+          },
+          Menu: {
+            fontSize: 14,
+            activeBarBorderWidth: 0,
+            activeBarHeight: 0,
+            activeBarWidth: 0,
+            itemBg: 'transparent',
+            itemColor: 'rgba(0, 0, 0, 0.87)',
+            itemHoverBg: 'rgba(0, 0, 0, 0.04)',
+            itemHoverColor: 'rgba(0, 0, 0, 0.87)',
+            itemActiveBg: 'rgba(0, 0, 0, 0.08)',
+            itemSelectedBg: 'rgba(25, 118, 210, 0.08)',
+            itemSelectedColor: '#1976d2',
+            itemDisabledColor: 'rgba(0, 0, 0, 0.38)',
+            subMenuItemBg: 'transparent',
+            subMenuItemSelectedColor: '#1976d2',
+            itemBorderRadius: 0,
+            subMenuItemBorderRadius: 0,
+            itemHeight: 40,
+            itemMarginBlock: 0,
+            itemMarginInline: 0,
+            itemPaddingInline: 16,
+            iconSize: 18,
+            iconMarginInlineEnd: 12,
+            groupTitleColor: 'rgba(0, 0, 0, 0.6)',
+            groupTitleFontSize: 14,
+            darkItemBg: '#212121',
+            darkItemColor: 'rgba(255, 255, 255, 0.7)',
+            darkItemHoverBg: 'rgba(255, 255, 255, 0.08)',
+            darkItemHoverColor: '#fff',
+            darkItemSelectedBg: 'rgba(25, 118, 210, 0.24)',
+            darkItemSelectedColor: '#fff',
+            darkSubMenuItemBg: 'transparent',
+          },
+          Message: {
+            zIndexPopup: 1400,
+            contentBg: '#212121',
+            contentPadding: '6px 16px',
+            borderRadiusLG: 4,
+            boxShadow:
+              '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+            boxShadowTertiary:
+              '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+          },
+          Modal: {
+            titleColor: 'rgba(0, 0, 0, 0.87)',
+            titleFontSize: 20,
+            titleLineHeight: 1.6,
+            borderRadiusLG: 4,
+            boxShadow:
+              '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+          },
+          Notification: {
+            width: 384,
+            colorSuccessBg: 'rgb(237, 247, 237)',
+            colorErrorBg: 'rgb(253, 237, 237)',
+            colorInfoBg: 'rgb(229, 246, 253)',
+            colorWarningBg: 'rgb(255, 244, 229)',
+            progressBg: '#1976d2',
+            zIndexPopup: 1400,
+            borderRadiusLG: 4,
+            boxShadow:
+              '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+          },
+          Pagination: {
+            itemActiveBg: '#1976d2',
+            itemActiveColor: '#fff',
+            itemBg: 'transparent',
+            itemInputBg: '#fff',
+            itemLinkBg: 'transparent',
+            itemSize: 32,
+            itemSizeSM: 26,
+            borderRadius: 16,
+          },
+          Popconfirm: {
+            colorBgElevated: '#fff',
+            boxShadowSecondary:
+              '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+            borderRadiusLG: 4,
+            zIndexPopup: 1500,
+          },
+          Popover: {
+            titleMinWidth: 0,
+            colorBgElevated: '#fff',
+            dropShadowPopover:
+              'drop-shadow(0px 2px 1px rgba(0,0,0,0.2)) drop-shadow(0px 1px 1px rgba(0,0,0,0.14)) drop-shadow(0px 1px 3px rgba(0,0,0,0.12))',
+            innerPadding: 16,
+            titleMarginBottom: 8,
+            titlePadding: 0,
+            innerContentPadding: 0,
+            boxShadowSecondary:
+              '0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)',
+            borderRadiusLG: 4,
+            zIndexPopup: 1500,
+          },
+          Progress: {
+            circleTextColor: 'rgba(0, 0, 0, 0.87)',
+            defaultColor: '#1976d2',
+            remainingColor: '#a7caed',
+            lineBorderRadius: 0,
+          },
+          QRCode: {
+            colorText: 'rgba(0, 0, 0, 0.87)',
+            colorBorder: 'rgba(0, 0, 0, 0.12)',
+          },
+          Radio: {
+            buttonBg: '#fff',
+            buttonCheckedBg: '#fff',
+            buttonColor: 'rgba(0, 0, 0, 0.87)',
+            buttonCheckedBgDisabled: 'rgba(0, 0, 0, 0.12)',
+            buttonCheckedColorDisabled: 'rgba(0, 0, 0, 0.38)',
+            colorPrimary: '#1976d2',
+            colorPrimaryHover: '#1976d2',
+            colorBorder: 'rgba(0, 0, 0, 0.54)',
+            dotSize: 10,
+            radioSize: 20,
+            wrapperMarginInlineEnd: 16,
+          },
+          Rate: {
+            starColor: '#faaf00',
+            starBg: 'rgba(0, 0, 0, 0.12)',
+            starSize: 20,
+          },
+          Result: {
+            titleFontSize: 24,
+            subtitleFontSize: 14,
+            iconFontSize: 72,
+          },
+          Segmented: {
+            itemColor: 'rgba(0, 0, 0, 0.54)',
+            itemHoverColor: 'rgba(0, 0, 0, 0.87)',
+            itemHoverBg: 'rgba(0, 0, 0, 0.04)',
+            itemActiveBg: 'rgba(0, 0, 0, 0.08)',
+            itemSelectedBg: 'rgba(0, 0, 0, 0.08)',
+            itemSelectedColor: 'rgba(0, 0, 0, 0.87)',
+            trackBg: 'rgba(0, 0, 0, 0.04)',
+            trackPadding: 4,
+            borderRadius: 20,
+            borderRadiusSM: 16,
+          },
+          Select: {
+            controlHeight: 36,
+            controlHeightSM: 36,
+            controlHeightLG: 40,
+            fontSize: 14,
+            colorBorder: 'rgba(0, 0, 0, 0.23)',
+            activeBorderColor: '#1976d2',
+            activeOutlineColor: 'transparent',
+            hoverBorderColor: 'rgba(0, 0, 0, 0.87)',
+            fontSizeSM: 14,
+            optionSelectedColor: 'rgba(0, 0, 0, 0.87)',
+            optionSelectedFontWeight: 400,
+            optionSelectedBg: 'rgba(25, 118, 210, 0.08)',
+            optionActiveBg: 'rgba(0, 0, 0, 0.04)',
+            optionPadding: '6px 16px',
+            optionFontSize: 14,
+            optionLineHeight: 1.5,
+            optionHeight: 34,
+            selectorBg: '#fff',
+            clearBg: '#fff',
+            multipleItemBg: '#eeeeee',
+            multipleItemBorderColor: 'transparent',
+            multipleItemHeight: 24,
+            multipleItemHeightLG: 28,
+            multipleItemHeightSM: 20,
+            zIndexPopup: 1500,
+            borderRadius: 4,
+          },
+          Skeleton: {
+            gradientFromColor: '#f5f5f5',
+            gradientToColor: '#eeeeee',
+          },
+          Slider: {
+            railSize: 4,
+            handleSize: 20,
+            handleSizeHover: 20,
+            handleLineWidth: 0,
+            handleLineWidthHover: 0,
+            dotSize: 0,
+            railBg: 'rgba(25, 118, 210, 0.12)',
+            railHoverBg: 'rgba(25, 118, 210, 0.16)',
+            trackBg: '#1976d2',
+            trackHoverBg: '#1976d2',
+            handleColor: '#1976d2',
+            handleActiveColor: '#1976d2',
+            handleActiveOutlineColor: 'rgba(25, 118, 210, 0.12)',
+            dotBorderColor: 'transparent',
+            dotActiveBorderColor: 'transparent',
+            trackBgDisabled: 'rgba(0, 0, 0, 0.12)',
+            handleColorDisabled: 'rgba(0, 0, 0, 0.26)',
+            controlSize: 30,
+          },
+          Spin: {
+            colorPrimary: '#1976d2',
+            dotSize: 24,
+            dotSizeLG: 32,
+            dotSizeSM: 16,
+          },
+          Statistic: {
+            titleFontSize: 14,
+            contentFontSize: 28,
+            colorTextDescription: 'rgba(0, 0, 0, 0.6)',
+          },
+          Steps: {
+            iconSize: 24,
+            iconSizeSM: 20,
+            iconTop: 0,
+            titleLineHeight: 1.5,
+            customIconSize: 24,
+            customIconTop: 0,
+            navArrowColor: 'rgba(0, 0, 0, 0.38)',
+            colorPrimary: '#1976d2',
+            colorText: 'rgba(0, 0, 0, 0.87)',
+            colorTextDescription: 'rgba(0, 0, 0, 0.6)',
+            colorTextDisabled: 'rgba(0, 0, 0, 0.38)',
+          },
+          Switch: {
+            trackHeight: 22,
+            trackHeightSM: 18,
+            trackMinWidth: 42,
+            trackMinWidthSM: 32,
+            trackPadding: 2,
+            handleBg: '#fff',
+            handleSize: 18,
+            handleSizeSM: 14,
+            innerMinMargin: 6,
+            innerMaxMargin: 22,
+            innerMinMarginSM: 4,
+            innerMaxMarginSM: 18,
+            colorPrimary: '#1976d2',
+            colorTextQuaternary: 'rgba(0, 0, 0, 0.38)',
+          },
+          Table: {
+            headerBg: '#fff',
+            headerColor: 'rgba(0, 0, 0, 0.87)',
+            headerSortActiveBg: 'rgba(0, 0, 0, 0.08)',
+            headerSortHoverBg: 'rgba(0, 0, 0, 0.04)',
+            bodySortBg: 'rgba(0, 0, 0, 0.04)',
+            rowHoverBg: 'rgba(0, 0, 0, 0.04)',
+            rowSelectedBg: 'rgba(25, 118, 210, 0.08)',
+            rowSelectedHoverBg: 'rgba(25, 118, 210, 0.12)',
+            rowExpandedBg: '#fafafa',
+            cellPaddingBlock: 12,
+            cellPaddingInline: 16,
+            cellPaddingBlockMD: 10,
+            cellPaddingInlineMD: 16,
+            cellPaddingBlockSM: 8,
+            cellPaddingInlineSM: 16,
+            cellFontSize: 14,
+            cellFontSizeMD: 14,
+            cellFontSizeSM: 13,
+            borderColor: 'rgba(0, 0, 0, 0.12)',
+            headerBorderRadius: 0,
+            headerSplitColor: 'rgba(0, 0, 0, 0.12)',
+            footerBg: '#fff',
+            footerColor: 'rgba(0, 0, 0, 0.6)',
+            filterDropdownBg: '#fff',
+            filterDropdownMenuBg: '#fff',
+            stickyScrollBarBg: 'rgba(0, 0, 0, 0.12)',
+            stickyScrollBarBorderRadius: 4,
+          },
+          Tabs: {
+            horizontalItemGutter: 32,
+            horizontalItemPadding: '12px 0',
+            horizontalItemPaddingSM: '8px 0',
+            horizontalItemPaddingLG: '16px 0',
+            titleFontSize: 14,
+            titleFontSizeLG: 14,
+            titleFontSizeSM: 14,
+            inkBarColor: '#1976d2',
+            itemColor: 'rgba(0, 0, 0, 0.6)',
+            itemHoverColor: '#1976d2',
+            itemSelectedColor: '#1976d2',
+            itemActiveColor: '#1565c0',
+          },
+          Tag: {
+            defaultBg: '#f5f5f5',
+            defaultColor: 'rgba(0, 0, 0, 0.87)',
+            solidTextColor: '#fff',
+            borderRadiusSM: 11,
+          },
+          Timeline: {
+            dotBg: '#fff',
+            dotBorderWidth: 2,
+            tailColor: 'rgba(0, 0, 0, 0.12)',
+            colorPrimary: '#1976d2',
+          },
+          Tooltip: {
+            colorBgSpotlight: 'rgba(97, 97, 97, 0.92)',
+            colorTextLightSolid: '#fff',
+            borderRadius: 4,
+            fontSize: 11,
+            paddingXS: 4,
+            paddingSM: 8,
+            boxShadowSecondary: 'none',
+            zIndexPopup: 1500,
+          },
+          Tour: {
+            colorBgElevated: '#fff',
+            borderRadiusLG: 4,
+            zIndexPopup: 1500,
+          },
+          Transfer: {
+            headerHeight: 48,
+            itemHeight: 40,
+            listHeight: 200,
+            listWidth: 180,
+            colorBgContainer: '#fff',
+            colorBorder: 'rgba(0, 0, 0, 0.12)',
+          },
+          Tree: {
+            nodeHoverBg: 'rgba(0, 0, 0, 0.04)',
+            nodeSelectedBg: 'rgba(25, 118, 210, 0.08)',
+            titleHeight: 32,
+            indentSize: 24,
+          },
+          TreeSelect: {
+            nodeHoverBg: 'rgba(0, 0, 0, 0.04)',
+            nodeSelectedBg: 'rgba(25, 118, 210, 0.08)',
+            titleHeight: 32,
+            indentSize: 24,
+            optionSelectedBg: 'rgba(25, 118, 210, 0.08)',
+            optionActiveBg: 'rgba(0, 0, 0, 0.04)',
+          },
+          Typography: {
+            titleMarginTop: '1.2em',
+            titleMarginBottom: '0.35em',
+          },
+          Upload: {
+            actionsColor: 'rgba(0, 0, 0, 0.6)',
+            colorPrimaryHover: '#42a5f5',
+          },
+        },
+      },
+      wave: {
+        showEffect: showInsetEffect,
+      },
+      button: {
+        classNames: ({ props }) => ({
+          root: clsx(
+            styles.buttonRoot,
+            {
+              large: styles.buttonLarge,
+              medium: styles.buttonMiddle,
+              small: styles.buttonSmall,
+              middle: styles.buttonMiddle,
+            }[props.size ?? 'middle'],
+            {
+              primary: clsx(
+                props.shape !== 'circle' && styles.buttonMinWidth,
+                styles.buttonEmphasis,
+                props.children && styles.buttonUppercase,
+              ),
+              dashed: clsx(
+                props.shape !== 'circle' && styles.buttonMinWidth,
+                styles.buttonEmphasis,
+                props.children && styles.buttonUppercase,
+                styles.buttonDashed,
+              ),
+              danger: clsx(
+                props.shape !== 'circle' && styles.buttonMinWidth,
+                styles.buttonEmphasis,
+                props.children && styles.buttonUppercase,
+                props.type === 'dashed' && styles.buttonDashed,
+                props.children ? styles.buttonDangerSolid : styles.buttonDangerText,
+              ),
+              default: undefined,
+            }[
+              props.danger
+                ? 'danger'
+                : props.type === 'primary'
+                  ? 'primary'
+                  : props.type === 'dashed'
+                    ? 'dashed'
+                    : 'default'
+            ],
+          ),
+          icon: props.size === 'large' ? styles.buttonIconLarge : styles.buttonIcon,
+        }),
+      },
+      input: {
+        classNames: ({ props }) => ({
+          root: clsx(styles.inputRoot, props.status === 'error' && styles.inputRootError),
+          input: clsx(styles.inputElement, props.size === 'small' && styles.inputElementSmall),
+        }),
+      },
+      inputNumber: {
+        classNames: {
+          root: styles.inputNumberRoot,
+          input: styles.fieldInput,
+        },
+      },
+      textArea: {
+        classNames: {
+          root: styles.fieldRoot,
+          input: styles.fieldInput,
+        },
+      },
+      mentions: {
+        classNames: {
+          root: styles.fieldRoot,
+          input: styles.fieldInput,
+        },
+      },
+      select: {
+        classNames: {
+          root: styles.selectRoot,
+          popup: {
+            root: styles.selectPopupRoot,
+          },
+        },
+      },
+      cascader: {
+        classNames: {
+          root: styles.selectRoot,
+          popup: {
+            root: styles.popupRoot,
+          },
+        },
+      },
+      treeSelect: {
+        classNames: {
+          root: styles.selectRoot,
+          popup: {
+            root: styles.popupRoot,
+          },
+        },
+      },
+      datePicker: {
+        classNames: {
+          root: styles.fieldRoot,
+          input: styles.fieldInput,
+          popup: {
+            root: styles.pickerPopupRoot,
+          },
+        },
+      },
+      timePicker: {
+        classNames: {
+          root: styles.fieldRoot,
+          input: styles.fieldInput,
+          popup: {
+            root: styles.pickerPopupRoot,
+          },
+        },
+      },
+      dropdown: {},
+      card: {
+        classNames: {
+          root: styles.cardRoot,
+        },
+      },
+      modal: {
+        classNames: ({ props }) => ({
+          root: styles.modalRoot,
+          container: clsx(
+            styles.modalContainer,
+            props.open === true ? styles.modalContainerOpen : styles.modalContainerClosed,
+          ),
+          mask: styles.modalMask,
+        }),
+      },
+      alert: {
+        classNames: ({ props }) => ({
+          root: clsx(
+            styles.alertRoot,
+            {
+              success: styles.alertSuccess,
+              warning: styles.alertWarning,
+              error: styles.alertError,
+              info: styles.alertInfo,
+            }[props.type ?? 'info'],
+          ),
+          title: styles.alertTitle,
+          description: styles.alertDescription,
+        }),
+      },
+      colorPicker: {
+        classNames: {
+          root: styles.colorPickerRoot,
+          body: styles.colorPickerBody,
+          content: styles.colorPickerContent,
+          description: styles.colorPickerDescription,
+          popup: {
+            root: styles.colorPickerPopupRoot,
+          },
+        },
+      },
+      segmented: {},
+      progress: {
+        classNames: ({ props }) => ({
+          rail: props.type === 'line' ? styles.progressLine : undefined,
+          track: props.type === 'line' ? styles.progressLine : undefined,
+        }),
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+          title: styles.notificationTitle,
+          description: styles.notificationDescription,
+        },
+      },
+      otp: {
+        classNames: {
+          input: styles.otpInput,
+        },
+      },
+      message: {
+        classNames: {
+          root: styles.messageRoot,
+        },
+      },
+      tooltip: {
+        arrow: false,
+        classNames: {
+          root: styles.tooltipRoot,
+          container: styles.tooltipContainer,
+        },
+      },
+      popover: {
+        classNames: {
+          root: styles.popoverRoot,
+          container: styles.popoverContainer,
+          title: styles.popoverTitle,
+          content: styles.popoverContent,
+        },
+      },
+      popconfirm: {
+        classNames: {
+          root: styles.popoverRoot,
+          container: styles.popconfirmContainer,
+        },
+      },
+      layout: {
+        className: styles.layoutRoot,
+      },
+      tag: {
+        classNames: {
+          root: styles.tagRoot,
+        },
+      },
+      app: {
+        className: styles.appRoot,
+      },
+      avatar: {},
+      badge: {},
+      breadcrumb: {},
+      calendar: {},
+      carousel: {},
+      checkbox: {},
+      collapse: {},
+      descriptions: {},
+      divider: {},
+      drawer: {},
+      empty: {},
+      floatButton: {},
+      floatButtonGroup: {},
+      form: {},
+      image: {},
+      list: {},
+      menu: {},
+      pagination: {},
+      qrcode: {},
+      radio: {},
+      rate: {},
+      result: {},
+      ribbon: {},
+      skeleton: {},
+      slider: {},
+      space: {},
+      spin: {},
+      statistic: {},
+      steps: {},
+      switch: {},
+      table: {},
+      tabs: {},
+      timeline: {},
+      tour: {},
+      transfer: {},
+      tree: {},
+      typography: {},
+      upload: {},
+    }),
+    [styles],
+  );
+};
+
+export default useMuiTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useMuiTheme from './muiTheme';
+
+export default () => {
+  const configProps = useMuiTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+/// Shadcn Theme
+
+// ========== shadcnTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+import { createStyles } from 'antd-style';
+import { clsx } from 'clsx';
+
+const useStyles = createStyles(({ css }) => {
+  return {
+    buttonPrimary: css({
+      backgroundColor: '#18181b',
+      color: '#ffffff',
+      border: '1px solid #18181b',
+      fontWeight: 500,
+      transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+    }),
+    buttonDefault: css({
+      backgroundColor: '#ffffff',
+      color: '#18181b',
+      border: '1px solid #e4e4e7',
+      fontWeight: 500,
+      transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+    }),
+    buttonDanger: css({
+      backgroundColor: '#dc2626',
+      color: '#ffffff',
+      border: '1px solid #dc2626',
+      fontWeight: 500,
+    }),
+    inputRoot: css({
+      borderColor: '#e4e4e7',
+      transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+    }),
+    inputElement: css({
+      color: '#18181b',
+    }),
+    inputError: css({
+      borderColor: '#dc2626',
+    }),
+    selectRoot: css({
+      borderColor: '#e4e4e7',
+    }),
+    selectPopup: css({
+      borderRadius: '8px',
+      boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
+    }),
+    notificationRoot: css({
+      '&.ant-notification-notice, & .ant-notification-notice': {
+        border: '1px solid #e4e4e7',
+        borderRadius: 8,
+        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
+      },
+    }),
+    notificationTitle: css({
+      fontWeight: 600,
+    }),
+    notificationDescription: css({
+      color: '#525252',
+    }),
+  };
+});
+
+const useShadcnTheme = () => {
+  const { styles } = useStyles();
+
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorPrimary: '#262626',
+          colorSuccess: '#22c55e',
+          colorWarning: '#f97316',
+          colorError: '#ef4444',
+          colorInfo: '#262626',
+          colorTextBase: '#262626',
+          colorBgBase: '#ffffff',
+          colorPrimaryBg: '#f5f5f5',
+          colorPrimaryBgHover: '#e5e5e5',
+          colorPrimaryBorder: '#d4d4d4',
+          colorPrimaryBorderHover: '#a3a3a3',
+          colorPrimaryHover: '#404040',
+          colorPrimaryActive: '#171717',
+          colorPrimaryText: '#262626',
+          colorPrimaryTextHover: '#404040',
+          colorPrimaryTextActive: '#171717',
+          colorSuccessBg: '#f0fdf4',
+          colorSuccessBgHover: '#dcfce7',
+          colorSuccessBorder: '#bbf7d0',
+          colorSuccessBorderHover: '#86efac',
+          colorSuccessHover: '#16a34a',
+          colorSuccessActive: '#15803d',
+          colorSuccessText: '#16a34a',
+          colorSuccessTextHover: '#16a34a',
+          colorSuccessTextActive: '#15803d',
+          colorWarningBg: '#fff7ed',
+          colorWarningBgHover: '#fed7aa',
+          colorWarningBorder: '#fdba74',
+          colorWarningBorderHover: '#fb923c',
+          colorWarningHover: '#ea580c',
+          colorWarningActive: '#c2410c',
+          colorWarningText: '#ea580c',
+          colorWarningTextHover: '#ea580c',
+          colorWarningTextActive: '#c2410c',
+          colorErrorBg: '#fef2f2',
+          colorErrorBgHover: '#fecaca',
+          colorErrorBorder: '#fca5a5',
+          colorErrorBorderHover: '#f87171',
+          colorErrorHover: '#dc2626',
+          colorErrorActive: '#b91c1c',
+          colorErrorText: '#dc2626',
+          colorErrorTextHover: '#dc2626',
+          colorErrorTextActive: '#b91c1c',
+          colorInfoBg: '#f5f5f5',
+          colorInfoBgHover: '#e5e5e5',
+          colorInfoBorder: '#d4d4d4',
+          colorInfoBorderHover: '#a3a3a3',
+          colorInfoHover: '#404040',
+          colorInfoActive: '#171717',
+          colorInfoText: '#262626',
+          colorInfoTextHover: '#404040',
+          colorInfoTextActive: '#171717',
+          colorText: '#262626',
+          colorTextSecondary: '#525252',
+          colorTextTertiary: '#737373',
+          colorTextQuaternary: '#a3a3a3',
+          colorTextDisabled: '#a3a3a3',
+          colorBgContainer: '#ffffff',
+          colorBgElevated: '#ffffff',
+          colorBgLayout: '#fafafa',
+          colorBgSpotlight: 'rgba(38, 38, 38, 0.85)',
+          colorBgMask: 'rgba(38, 38, 38, 0.45)',
+          colorBorder: '#e5e5e5',
+          colorBorderSecondary: '#f5f5f5',
+          borderRadius: 10,
+          borderRadiusXS: 2,
+          borderRadiusSM: 6,
+          borderRadiusLG: 14,
+          padding: 16,
+          paddingSM: 12,
+          paddingLG: 24,
+          margin: 16,
+          marginSM: 12,
+          marginLG: 24,
+          boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)',
+          boxShadowSecondary:
+            '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
+        },
+        components: {
+          Button: {
+            primaryShadow: 'none',
+            defaultShadow: 'none',
+            dangerShadow: 'none',
+            defaultBorderColor: '#e4e4e7',
+            defaultColor: '#18181b',
+            defaultBg: '#ffffff',
+            defaultHoverBg: '#f4f4f5',
+            defaultHoverBorderColor: '#d4d4d8',
+            defaultHoverColor: '#18181b',
+            defaultActiveBg: '#e4e4e7',
+            defaultActiveBorderColor: '#d4d4d8',
+            borderRadius: 6,
+          },
+          Input: {
+            activeShadow: 'none',
+            hoverBorderColor: '#a1a1aa',
+            activeBorderColor: '#18181b',
+            borderRadius: 6,
+          },
+          Select: {
+            optionSelectedBg: '#f4f4f5',
+            optionActiveBg: '#fafafa',
+            optionSelectedFontWeight: 500,
+            borderRadius: 6,
+          },
+          Alert: {
+            borderRadiusLG: 8,
+          },
+          Modal: {
+            borderRadiusLG: 12,
+          },
+          Progress: {
+            circleTextColor: '#262626',
+            defaultColor: '#18181b',
+            remainingColor: '#f4f4f5',
+          },
+          Steps: {
+            iconSize: 32,
+          },
+          Switch: {
+            trackHeight: 22,
+            trackMinWidth: 44,
+            innerMinMargin: 4,
+            innerMaxMargin: 24,
+          },
+          Checkbox: {
+            borderRadiusSM: 4,
+          },
+          Slider: {
+            trackBg: '#f4f4f5',
+            trackHoverBg: '#e4e4e7',
+            handleSize: 18,
+            handleSizeHover: 20,
+            railSize: 6,
+          },
+          ColorPicker: {
+            borderRadius: 6,
+          },
+          Notification: {
+            colorSuccessBg: '#f0fdf4',
+            colorErrorBg: '#fef2f2',
+            colorInfoBg: '#f5f5f5',
+            colorWarningBg: '#fff7ed',
+          },
+          Layout: {
+            bodyBg: '#fafafa',
+            footerBg: '#fafafa',
+            headerBg: '#ffffff',
+            headerColor: '#18181b',
+            siderBg: '#ffffff',
+            triggerBg: '#f4f4f5',
+            triggerColor: '#18181b',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+          },
+          Card: {},
+          Tooltip: {},
+          Radio: {},
+        },
+      },
+      button: {
+        classNames: ({ props }) => ({
+          root: clsx(
+            props.type === 'primary' && styles.buttonPrimary,
+            props.type === 'default' && styles.buttonDefault,
+            props.danger && styles.buttonDanger,
+          ),
+        }),
+      },
+      input: {
+        classNames: ({ props }) => ({
+          root: clsx(styles.inputRoot, props.status === 'error' && styles.inputError),
+          input: styles.inputElement,
+        }),
+      },
+      select: {
+        classNames: {
+          root: styles.selectRoot,
+        },
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+          title: styles.notificationTitle,
+          description: styles.notificationDescription,
+        },
+      },
+      wave: {},
+      app: {},
+      card: {},
+      modal: {},
+      alert: {},
+      colorPicker: {},
+      checkbox: {},
+      dropdown: {},
+      datePicker: {},
+      inputNumber: {},
+      popover: {},
+      tooltip: {},
+      switch: {},
+      radio: {},
+      segmented: {},
+      progress: {},
+    }),
+    [
+      styles.buttonDanger,
+      styles.buttonDefault,
+      styles.buttonPrimary,
+      styles.inputElement,
+      styles.inputError,
+      styles.inputRoot,
+      styles.notificationDescription,
+      styles.notificationRoot,
+      styles.notificationTitle,
+      styles.selectRoot,
+    ],
+  );
+};
+export default useShadcnTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useShadcnTheme from './shadcnTheme';
+
+export default () => {
+  const configProps = useShadcnTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+
+/// Bootstrap Theme
+
+// ========== bootstrapTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+import { createStyles } from 'antd-style';
+import { clsx } from 'clsx';
+
+import type { UseTheme } from '.';
+
+const useStyles = createStyles((props) => {
+  const { css, cssVar } = props;
+
+  return {
+    boxBorder: css({
+      border: `${cssVar.lineWidth} ${cssVar.lineType} color-mix(in srgb,${cssVar.colorBorder} 80%, #000)`,
+    }),
+    alertRoot: css({
+      color: cssVar.colorInfoText,
+      textShadow: `0 1px 0 rgba(255, 255, 255, 0.8)`,
+    }),
+
+    modalContainer: css({
+      padding: 0,
+      borderRadius: cssVar.borderRadiusLG,
+    }),
+    modalHeader: css({
+      borderBottom: `${cssVar.lineWidth} ${cssVar.lineType} ${cssVar.colorSplit}`,
+      padding: `${cssVar.padding} ${cssVar.paddingLG}`,
+    }),
+    modalBody: css({
+      padding: `${cssVar.padding} ${cssVar.paddingLG}`,
+    }),
+    modalFooter: css({
+      borderTop: `${cssVar.lineWidth} ${cssVar.lineType} ${cssVar.colorSplit}`,
+      padding: `${cssVar.padding} ${cssVar.paddingLG}`,
+      backgroundColor: cssVar.colorBgContainerDisabled,
+      boxShadow: `inset 0 1px 0 ${cssVar.colorBgContainer}`,
+    }),
+    buttonRoot: css({
+      backgroundImage: `linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.2))`,
+      boxShadow: `inset 0 1px 0 rgba(255, 255, 255, 0.15)`,
+      transition: 'none',
+      borderColor: `rgba(0, 0, 0, 0.3)`,
+      textShadow: `0 -1px 0 rgba(0, 0, 0, 0.2)`,
+
+      '&:hover, &:active': {
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.15) 100%)`,
+      },
+
+      '&:active': {
+        boxShadow: `inset 0 1px 3px rgba(0, 0, 0, 0.15)`,
+      },
+    }),
+    buttonColorDefault: css({
+      textShadow: 'none',
+      color: cssVar.colorText,
+      borderBottomColor: 'rgba(0, 0, 0, 0.5)',
+    }),
+    popupBox: css({
+      borderRadius: cssVar.borderRadiusLG,
+      backgroundColor: cssVar.colorBgContainer,
+
+      ul: {
+        paddingInline: 0,
+      },
+    }),
+    dropdownItem: css({
+      borderRadius: 0,
+      transition: 'none',
+      paddingBlock: cssVar.paddingXXS,
+      paddingInline: cssVar.padding,
+
+      '&:hover, &:active, &:focus': {
+        backgroundImage: `linear-gradient(to bottom, ${cssVar.colorPrimaryHover}, ${cssVar.colorPrimary})`,
+        color: cssVar.colorTextLightSolid,
+      },
+    }),
+    selectPopupRoot: css({
+      paddingInline: 0,
+    }),
+    notificationRoot: css({
+      '&.ant-notification-notice, & .ant-notification-notice': {
+        border: `${cssVar.lineWidth} ${cssVar.lineType} color-mix(in srgb,${cssVar.colorBorder} 80%, #000)`,
+        borderRadius: cssVar.borderRadiusLG,
+        boxShadow: [`inset 0 1px 0 rgba(255, 255, 255, 0.6)`, `0 2px 4px rgba(0, 0, 0, 0.16)`].join(
+          ',',
+        ),
+      },
+    }),
+    switchRoot: css({
+      boxShadow: `inset 0 1px 3px rgba(0, 0, 0, 0.4)`,
+    }),
+    progressTrack: css({
+      backgroundImage: `linear-gradient(to bottom, ${cssVar.colorPrimaryHover}, ${cssVar.colorPrimary})`,
+      borderRadius: cssVar.borderRadiusSM,
+    }),
+    progressRail: css({
+      borderRadius: cssVar.borderRadiusSM,
+    }),
+  };
+});
+
+const useBootstrapTheme: UseTheme = () => {
+  const { styles } = useStyles();
+
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          borderRadius: 4,
+          borderRadiusLG: 6,
+          colorInfo: '#3a87ad',
+        },
+        components: {
+          Tooltip: {
+            fontSize: 12,
+          },
+          Checkbox: {
+            colorBorder: '#666',
+            borderRadius: 2,
+            algorithm: true,
+          },
+          Radio: {
+            colorBorder: '#666',
+            borderRadius: 2,
+            algorithm: true,
+          },
+          Notification: {
+            colorSuccessBg: '#dff0d8',
+            colorErrorBg: '#f2dede',
+            colorInfoBg: '#d9edf7',
+            colorWarningBg: '#fcf8e3',
+          },
+          Layout: {
+            bodyBg: '#f8f9fa',
+            footerBg: '#f8f9fa',
+            headerBg: '#ffffff',
+            headerColor: '#212529',
+            siderBg: '#ffffff',
+            triggerBg: '#e9ecef',
+            triggerColor: '#212529',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+          },
+          Button: {},
+          Alert: {},
+          Modal: {},
+          Card: {},
+          Select: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: '#212529',
+            defaultColor: '#337ab7',
+            remainingColor: '#f5f5f5',
+          },
+          Steps: {},
+          Slider: {},
+          ColorPicker: {},
+        },
+      },
+      wave: {
+        showEffect: () => {},
+      },
+
+      modal: {
+        classNames: {
+          container: clsx(styles.boxBorder, styles.modalContainer),
+          header: styles.modalHeader,
+          body: styles.modalBody,
+          footer: styles.modalFooter,
+        },
+      },
+      button: {
+        classNames: ({ props }) => ({
+          root: clsx(styles.buttonRoot, props.color === 'default' && styles.buttonColorDefault),
+        }),
+      },
+
+      alert: {
+        className: styles.alertRoot,
+      },
+      colorPicker: {
+        classNames: {
+          root: styles.boxBorder,
+          popup: {
+            root: clsx(styles.boxBorder, styles.popupBox),
+          },
+        },
+        arrow: false,
+      },
+      checkbox: {
+        classNames: {},
+      },
+      dropdown: {
+        classNames: {
+          root: clsx(styles.boxBorder, styles.popupBox),
+          item: styles.dropdownItem,
+        },
+      },
+      select: {
+        classNames: {
+          root: styles.boxBorder,
+          popup: {
+            root: clsx(styles.boxBorder, styles.selectPopupRoot),
+            listItem: styles.dropdownItem,
+          },
+        },
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+        },
+      },
+      switch: {
+        classNames: {
+          root: styles.switchRoot,
+        },
+      },
+      progress: {
+        classNames: {
+          track: styles.progressTrack,
+          rail: styles.progressRail,
+        },
+        styles: {
+          rail: {
+            height: 20,
+          },
+          track: { height: 20 },
+        },
+      },
+      app: {},
+      card: {},
+      datePicker: {},
+      input: {},
+      inputNumber: {},
+      popover: {},
+      tooltip: {},
+      radio: {},
+      segmented: {},
+    }),
+    [
+      styles.alertRoot,
+      styles.boxBorder,
+      styles.buttonColorDefault,
+      styles.buttonRoot,
+      styles.dropdownItem,
+      styles.modalBody,
+      styles.modalContainer,
+      styles.modalFooter,
+      styles.modalHeader,
+      styles.notificationRoot,
+      styles.popupBox,
+      styles.progressRail,
+      styles.progressTrack,
+      styles.selectPopupRoot,
+      styles.switchRoot,
+    ],
+  );
+};
+export default useBootstrapTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useBootstrapTheme from './bootstrapTheme';
+
+export default () => {
+  const configProps = useBootstrapTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+/// Cartoon theme
+
+// ========== cartoonTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+import { createStyles } from 'antd-style';
+
+const useStyles = createStyles(({ css, cssVar }) => {
+  const sharedBorder = {
+    border: `${cssVar.lineWidth} ${cssVar.lineType} ${cssVar.colorBorder}`,
+  };
+
+  return {
+    sharedBorder,
+    notificationRoot: css({
+      '&.ant-notification-notice, & .ant-notification-notice': {
+        ...sharedBorder,
+        boxShadow: 'none',
+      },
+    }),
+    progressTrack: css({
+      ...sharedBorder,
+      marginInlineStart: `calc(-1 * ${cssVar.lineWidth})`,
+      marginBlockStart: `calc(-1 * ${cssVar.lineWidth})`,
+    }),
+  };
+});
+
+const useCartoonTheme = () => {
+  const { styles } = useStyles();
+
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorText: '#51463B',
+          colorPrimary: '#225555',
+          colorError: '#DA8787',
+          colorInfo: '#9CD3D3',
+          colorInfoBorder: '#225555',
+          colorBorder: '#225555',
+          colorBorderSecondary: '#88BBBB',
+          lineWidth: 2,
+          lineWidthBold: 2,
+          borderRadius: 18,
+          borderRadiusLG: 18,
+          borderRadiusSM: 18,
+          controlHeightSM: 28,
+          controlHeight: 36,
+          colorBgBase: '#FAFAEE',
+        },
+        components: {
+          Button: {
+            primaryShadow: 'none',
+            dangerShadow: 'none',
+            defaultShadow: 'none',
+          },
+          Modal: {
+            boxShadow: 'none',
+          },
+          Card: {
+            colorBgContainer: '#BBAA99',
+          },
+          Tooltip: {
+            borderRadius: 6,
+            colorBorder: '#225555',
+            algorithm: true,
+          },
+          Select: {
+            optionSelectedBg: '#CBC4AF',
+          },
+          Notification: {
+            colorSuccessBg: '#E0EECF',
+            colorErrorBg: '#F3D0C8',
+            colorInfoBg: '#D9EEEE',
+            colorWarningBg: '#FFF1B8',
+          },
+          Layout: {
+            bodyBg: '#FAFAEE',
+            footerBg: '#FAFAEE',
+            headerBg: '#F6D878',
+            headerColor: '#51463B',
+            siderBg: '#F5E8C0',
+            triggerBg: '#E8D29A',
+            triggerColor: '#51463B',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+          },
+          Alert: {},
+          Checkbox: {},
+          Radio: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: '#51463B',
+            defaultColor: '#225555',
+            remainingColor: '#CBC4AF',
+          },
+          Steps: {},
+          Slider: {},
+          ColorPicker: {},
+        },
+      },
+      // app: {
+      //   className: styles.app,
+      // },
+      modal: {
+        classNames: {
+          container: styles.sharedBorder,
+        },
+      },
+      colorPicker: {
+        arrow: false,
+      },
+      popover: {
+        classNames: {
+          container: styles.sharedBorder,
+        },
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+        },
+      },
+      progress: {
+        classNames: {
+          rail: styles.sharedBorder,
+          track: styles.progressTrack,
+        },
+        styles: {
+          rail: {
+            height: 16,
+          },
+          track: {
+            height: 16,
+          },
+        },
+      },
+      wave: {},
+      app: {},
+      card: {},
+      button: {},
+      alert: {},
+      checkbox: {},
+      dropdown: {},
+      select: {},
+      datePicker: {},
+      input: {},
+      inputNumber: {},
+      tooltip: {},
+      switch: {},
+      radio: {},
+      segmented: {},
+    }),
+    [styles.notificationRoot, styles.progressTrack, styles.sharedBorder],
+  );
+};
+
+export default useCartoonTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useCartoonTheme from './cartoonTheme';
+
+export default () => {
+  const configProps = useCartoonTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+/// Dark Theme
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider, theme } from 'antd';
+
+export default () => {
+  const configProps = { theme: { algorithm: theme.darkAlgorithm, components: {
+    Layout: {
+      bodyBg: '#050505',
+      footerBg: '#050505',
+      headerBg: '#111111',
+      headerColor: 'rgba(255, 255, 255, 0.88)',
+      siderBg: '#050505',
+      triggerBg: '#111111',
+      triggerColor: 'rgba(255, 255, 255, 0.88)',
+    },
+    Menu: {
+      darkItemBg: 'transparent',
+      darkItemColor: 'rgba(255, 255, 255, 0.68)',
+      darkItemHoverBg: 'rgba(255, 255, 255, 0.08)',
+      darkItemHoverColor: '#fff',
+      darkItemSelectedBg: 'rgba(22, 119, 255, 0.28)',
+      darkItemSelectedColor: '#fff',
+      darkSubMenuItemBg: 'transparent',
+    },
+    Button: {},
+    Alert: {},
+    Modal: {},
+    Card: {},
+    Tooltip: {},
+    Checkbox: {},
+    Radio: {},
+    Select: {},
+    Input: {},
+    Switch: {},
+    Progress: {
+      circleTextColor: 'rgba(255, 255, 255, 0.88)',
+      defaultColor: '#1677FF',
+      remainingColor: 'rgba(255, 255, 255, 0.12)',
+    },
+    Steps: {},
+    Slider: {},
+    ColorPicker: {},
+    Notification: {},
+  } } };
+  return (
+    <ConfigProvider {...configProps}>
+      {/* Your App */}
+    </ConfigProvider>
+  );
+};
+
+
+/// Neobrutalism Theme
+
+// ========== illustrationTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+import { createStyles } from 'antd-style';
+
+const useStyles = createStyles((props) => {
+  const { css, cssVar } = props;
+
+  const illustrationBorder = {
+    border: `${cssVar.lineWidth} solid ${cssVar.colorBorder}`,
+  };
+
+  const illustrationBox = {
+    ...illustrationBorder,
+    boxShadow: `4px 4px 0 ${cssVar.colorBorder}`,
+  };
+
+  return {
+    illustrationBorder,
+    illustrationBox,
+    buttonRoot: css({
+      ...illustrationBox,
+      fontWeight: 600,
+      textTransform: 'uppercase',
+      letterSpacing: '0.5px',
+    }),
+    modalContainer: css({
+      ...illustrationBox,
+    }),
+    tooltipRoot: css({
+      padding: cssVar.padding,
+    }),
+    popupBox: css({
+      ...illustrationBox,
+      borderRadius: cssVar.borderRadiusLG,
+      backgroundColor: cssVar.colorBgContainer,
+    }),
+    notificationRoot: css({
+      '&.ant-notification-notice, & .ant-notification-notice': {
+        ...illustrationBox,
+      },
+    }),
+    notificationTitle: css({
+      fontWeight: 600,
+      textTransform: 'uppercase',
+      letterSpacing: '0.5px',
+    }),
+    progressRail: css({
+      border: `${cssVar.lineWidth} solid ${cssVar.colorBorder}`,
+      boxShadow: `2px 2px 0 ${cssVar.colorBorder}`,
+    }),
+    progressTrack: css({
+      border: 'none',
+    }),
+    inputNumberActions: css({
+      width: 12,
+    }),
+  };
+});
+
+const useIllustrationTheme = () => {
+  const { styles } = useStyles();
+
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorText: '#2C2C2C',
+          colorPrimary: '#52C41A',
+          colorSuccess: '#51CF66',
+          colorWarning: '#FFD93D',
+          colorError: '#FA5252',
+          colorInfo: '#4DABF7',
+          colorBorder: '#2C2C2C',
+          colorBorderSecondary: '#2C2C2C',
+          lineWidth: 3,
+          lineWidthBold: 3,
+          borderRadius: 12,
+          borderRadiusLG: 16,
+          borderRadiusSM: 8,
+          controlHeight: 40,
+          controlHeightSM: 34,
+          controlHeightLG: 48,
+          fontSize: 15,
+          fontWeightStrong: 600,
+          colorBgBase: '#FFF9F0',
+          colorBgContainer: '#FFFFFF',
+        },
+        components: {
+          Button: {
+            primaryShadow: 'none',
+            dangerShadow: 'none',
+            defaultShadow: 'none',
+            fontWeight: 600,
+          },
+          Modal: {
+            boxShadow: 'none',
+          },
+          Card: {
+            boxShadow: '4px 4px 0 #2C2C2C',
+            colorBgContainer: '#FFF0F6',
+          },
+          Tooltip: {
+            colorBorder: '#2C2C2C',
+            colorBgSpotlight: 'rgba(100, 100, 100, 0.95)',
+            borderRadius: 8,
+          },
+          Select: {
+            optionSelectedBg: 'transparent',
+          },
+          Slider: {
+            dotBorderColor: '#237804',
+            dotActiveBorderColor: '#237804',
+            colorPrimaryBorder: '#237804',
+            colorPrimaryBorderHover: '#237804',
+          },
+          Notification: {
+            colorSuccessBg: '#F6FFED',
+            colorErrorBg: '#FFF1F0',
+            colorInfoBg: '#E6F4FF',
+            colorWarningBg: '#FFFBE6',
+          },
+          Layout: {
+            bodyBg: '#FFF9F0',
+            footerBg: '#FFF9F0',
+            headerBg: '#FFFFFF',
+            headerColor: '#2C2C2C',
+            siderBg: '#FFF0F6',
+            triggerBg: '#FFE7BA',
+            triggerColor: '#2C2C2C',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+          },
+          Alert: {},
+          Checkbox: {},
+          Radio: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: '#2C2C2C',
+            defaultColor: '#52C41A',
+            remainingColor: '#D9F7BE',
+          },
+          Steps: {},
+          ColorPicker: {},
+        },
+      },
+      button: {
+        classNames: {
+          root: styles.buttonRoot,
+        },
+      },
+      modal: {
+        classNames: {
+          container: styles.modalContainer,
+        },
+      },
+      alert: {
+        className: styles.illustrationBorder,
+      },
+      colorPicker: {
+        arrow: false,
+        classNames: {
+          root: styles.illustrationBox,
+        },
+      },
+      popover: {
+        classNames: {
+          container: styles.illustrationBox,
+        },
+      },
+      tooltip: {
+        arrow: false,
+        classNames: {
+          root: styles.tooltipRoot,
+          container: styles.illustrationBox,
+        },
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+          title: styles.notificationTitle,
+        },
+      },
+      dropdown: {
+        classNames: {
+          root: styles.popupBox,
+        },
+      },
+      select: {
+        classNames: {
+          root: styles.illustrationBox,
+          popup: {
+            root: styles.popupBox,
+          },
+        },
+      },
+      input: {
+        classNames: {
+          root: styles.illustrationBox,
+        },
+      },
+      inputNumber: {
+        classNames: {
+          root: styles.illustrationBox,
+          actions: styles.inputNumberActions,
+        },
+      },
+      progress: {
+        classNames: {
+          rail: styles.progressRail,
+          track: styles.progressTrack,
+        },
+        styles: {
+          rail: {
+            height: 16,
+          },
+          track: {
+            height: 10,
+          },
+        },
+      },
+      wave: {},
+      app: {},
+      card: {},
+      checkbox: {},
+      datePicker: {},
+      switch: {},
+      radio: {},
+      segmented: {},
+    }),
+    [
+      styles.buttonRoot,
+      styles.illustrationBorder,
+      styles.illustrationBox,
+      styles.inputNumberActions,
+      styles.modalContainer,
+      styles.notificationRoot,
+      styles.notificationTitle,
+      styles.popupBox,
+      styles.progressRail,
+      styles.progressTrack,
+      styles.tooltipRoot,
+    ],
+  );
+};
+
+export default useIllustrationTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useIllustrationTheme from './illustrationTheme';
+
+export default () => {
+  const configProps = useIllustrationTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+//// Glass Theme
+
+// ========== glassTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+import { createStyles } from 'antd-style';
+import { clsx } from 'clsx';
+
+const glassBorder = {
+  boxShadow: [
+    `0 8px 24px rgba(85, 85,85, 0.1)`,
+    `inset 0 0 5px 2px rgba(255, 255, 255, 0.3)`,
+    `inset 0 5px 2px rgba(255, 255, 255, 0.2)`,
+  ].join(','),
+};
+
+const useStyles = createStyles((props) => {
+  const { css, cssVar } = props;
+
+  const glassBox = {
+    ...glassBorder,
+    background: `color-mix(in srgb, ${cssVar.colorBgContainer} 15%, transparent)`,
+    backdropFilter: 'blur(12px)',
+  };
+
+  return {
+    glassBorder,
+    glassBox,
+    notBackdropFilter: css({
+      backdropFilter: 'none',
+    }),
+    app: css({
+      textShadow: '0 1px rgba(0,0,0,0.1)',
+    }),
+    cardRoot: css({
+      ...glassBox,
+      backgroundColor: `color-mix(in srgb, ${cssVar.colorBgContainer} 40%, transparent)`,
+    }),
+    modalContainer: css({
+      ...glassBox,
+      backdropFilter: 'none',
+    }),
+    buttonRoot: css({
+      ...glassBorder,
+    }),
+    buttonRootDefaultColor: css({
+      background: 'transparent',
+      color: cssVar.colorText,
+
+      '&:hover': {
+        background: 'rgba(255,255,255,0.2)',
+        color: `color-mix(in srgb, ${cssVar.colorText} 90%, transparent)`,
+      },
+
+      '&:active': {
+        background: 'rgba(255,255,255,0.1)',
+        color: `color-mix(in srgb, ${cssVar.colorText} 80%, transparent)`,
+      },
+    }),
+    buttonRootDangerColor: css({
+      background: 'rgba(255, 120, 117, 0.1)',
+      borderColor: 'rgba(255, 120, 117, 0.24)',
+      color: cssVar.colorError,
+
+      '&:hover': {
+        background: 'rgba(255, 120, 117, 0.16)',
+        borderColor: 'rgba(255, 120, 117, 0.32)',
+        color: cssVar.colorErrorHover,
+      },
+
+      '&:active': {
+        background: 'rgba(255, 120, 117, 0.12)',
+        borderColor: 'rgba(255, 120, 117, 0.28)',
+        color: cssVar.colorErrorActive,
+      },
+    }),
+
+    dropdownRoot: css({
+      ...glassBox,
+      borderRadius: cssVar.borderRadiusLG,
+
+      ul: {
+        background: 'transparent',
+      },
+    }),
+    notificationRoot: css({
+      '&.ant-notification-notice, & .ant-notification-notice': {
+        ...glassBox,
+        background: `color-mix(in srgb, ${cssVar.colorBgContainer} 25%, transparent)`,
+      },
+    }),
+    switchRoot: css({ ...glassBorder, border: 'none' }),
+    segmentedRoot: css({
+      ...glassBorder,
+      background: 'transparent',
+      backdropFilter: 'none',
+
+      '& .ant-segmented-thumb': {
+        ...glassBox,
+      },
+
+      '& .ant-segmented-item-selected': {
+        ...glassBox,
+      },
+    }),
+    radioButtonRoot: css({
+      '&.ant-radio-button-wrapper': {
+        ...glassBorder,
+        background: 'transparent',
+        borderColor: 'rgba(255, 255, 255, 0.2)',
+        color: cssVar.colorText,
+
+        '&:hover': {
+          borderColor: 'rgba(255, 255, 255, 0.24)',
+          color: cssVar.colorText,
+        },
+
+        '&.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)': {
+          ...glassBox,
+          borderColor: 'rgba(255, 255, 255, 0.28)',
+          color: cssVar.colorText,
+
+          '&::before': {
+            backgroundColor: 'rgba(255, 255, 255, 0.18)',
+          },
+
+          '&:hover': {
+            color: cssVar.colorText,
+          },
+        },
+      },
+    }),
+  };
+});
+
+const useGlassTheme = () => {
+  const { styles } = useStyles();
+
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          borderRadius: 12,
+          borderRadiusLG: 12,
+          borderRadiusSM: 12,
+          borderRadiusXS: 12,
+          motionDurationSlow: '0.2s',
+          motionDurationMid: '0.1s',
+          motionDurationFast: '0.05s',
+        },
+        components: {
+          Button: {
+            primaryShadow: 'none',
+            dangerShadow: 'none',
+            defaultShadow: 'none',
+            colorError: '#ff7875',
+            colorErrorHover: '#ffa39e',
+            colorErrorActive: '#ff4d4f',
+            colorErrorBg: 'rgba(255, 120, 117, 0.1)',
+            colorErrorBgFilledHover: 'rgba(255, 120, 117, 0.16)',
+            colorErrorBgActive: 'rgba(255, 120, 117, 0.12)',
+            colorErrorBorder: 'rgba(255, 120, 117, 0.24)',
+            colorErrorBorderHover: 'rgba(255, 120, 117, 0.32)',
+            colorErrorText: '#ff7875',
+            colorErrorTextHover: '#ffa39e',
+            colorErrorTextActive: '#ff4d4f',
+            defaultBg: 'rgba(255, 255, 255, 0.1)',
+            defaultBorderColor: 'rgba(255, 255, 255, 0.1)',
+            defaultHoverBg: 'rgba(255, 255, 255, 0.2)',
+            defaultHoverBorderColor: 'rgba(255, 255, 255, 0.1)',
+            defaultActiveBg: 'rgba(255, 255, 255, 0.1)',
+            defaultActiveBorderColor: 'rgba(255, 255, 255, 0.18)',
+          },
+          Notification: {
+            colorSuccessBg: 'rgba(183, 235, 143, 0.18)',
+            colorErrorBg: 'rgba(255, 120, 117, 0.16)',
+            colorInfoBg: 'rgba(145, 202, 255, 0.18)',
+            colorWarningBg: 'rgba(255, 229, 143, 0.18)',
+          },
+          Layout: {
+            bodyBg: 'rgba(255, 255, 255, 0.12)',
+            footerBg: 'rgba(255, 255, 255, 0.12)',
+            headerBg: 'rgba(255, 255, 255, 0.32)',
+            headerColor: 'rgba(0, 0, 0, 0.88)',
+            siderBg: 'rgba(255, 255, 255, 0.18)',
+            triggerBg: 'rgba(255, 255, 255, 0.28)',
+            triggerColor: 'rgba(0, 0, 0, 0.88)',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            groupTitleColor: 'rgba(0, 0, 0, 0.55)',
+            itemActiveBg: 'rgba(255, 255, 255, 0.24)',
+            itemBg: 'transparent',
+            itemColor: 'rgba(0, 0, 0, 0.78)',
+            itemHoverBg: 'rgba(255, 255, 255, 0.28)',
+            itemHoverColor: 'rgba(0, 0, 0, 0.88)',
+            itemSelectedBg: 'rgba(255, 255, 255, 0.36)',
+            itemSelectedColor: 'rgba(0, 0, 0, 0.88)',
+            subMenuItemBg: 'transparent',
+            subMenuItemSelectedColor: 'rgba(0, 0, 0, 0.88)',
+          },
+          Alert: {},
+          Modal: {},
+          Card: {},
+          Tooltip: {},
+          Checkbox: {},
+          Radio: {},
+          Select: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: 'rgba(0, 0, 0, 0.88)',
+            defaultColor: '#1677ff',
+            remainingColor: 'rgba(255, 255, 255, 0.28)',
+          },
+          Steps: {},
+          Slider: {},
+          ColorPicker: {},
+        },
+      },
+      app: {
+        className: styles.app,
+      },
+      card: {
+        classNames: {
+          root: styles.cardRoot,
+        },
+      },
+      modal: {
+        classNames: {
+          container: styles.modalContainer,
+        },
+      },
+      button: {
+        classNames: ({ props }) => ({
+          root: clsx(
+            styles.buttonRoot,
+            props.color === 'default' && styles.buttonRootDefaultColor,
+            props.color === 'danger' && styles.buttonRootDangerColor,
+          ),
+        }),
+      },
+      alert: {
+        className: clsx(styles.glassBox, styles.notBackdropFilter),
+      },
+      colorPicker: {
+        classNames: {
+          root: clsx(styles.glassBox, styles.notBackdropFilter),
+        },
+        arrow: false,
+      },
+      dropdown: {
+        classNames: {
+          root: styles.dropdownRoot,
+        },
+      },
+      select: {
+        classNames: {
+          root: clsx(styles.glassBox, styles.notBackdropFilter),
+          popup: {
+            root: styles.glassBox,
+          },
+        },
+      },
+      datePicker: {
+        classNames: {
+          root: clsx(styles.glassBox, styles.notBackdropFilter),
+          popup: {
+            container: styles.glassBox,
+          },
+        },
+      },
+      input: {
+        classNames: {
+          root: clsx(styles.glassBox, styles.notBackdropFilter),
+        },
+      },
+      inputNumber: {
+        classNames: {
+          root: clsx(styles.glassBox, styles.notBackdropFilter),
+        },
+      },
+      popover: {
+        classNames: {
+          container: styles.glassBox,
+        },
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+        },
+      },
+      switch: {
+        classNames: {
+          root: styles.switchRoot,
+        },
+      },
+      radio: {
+        classNames: {
+          root: styles.radioButtonRoot,
+        },
+      },
+      segmented: {
+        className: styles.segmentedRoot,
+      },
+      progress: {
+        classNames: {
+          track: styles.glassBorder,
+        },
+        styles: {
+          track: {
+            height: 12,
+          },
+          rail: {
+            height: 12,
+          },
+        },
+      },
+      wave: {},
+      checkbox: {},
+      tooltip: {},
+    }),
+    [
+      styles.app,
+      styles.buttonRoot,
+      styles.buttonRootDangerColor,
+      styles.buttonRootDefaultColor,
+      styles.cardRoot,
+      styles.dropdownRoot,
+      styles.glassBorder,
+      styles.glassBox,
+      styles.modalContainer,
+      styles.notBackdropFilter,
+      styles.notificationRoot,
+      styles.radioButtonRoot,
+      styles.segmentedRoot,
+      styles.switchRoot,
+    ],
+  );
+};
+export default useGlassTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useGlassTheme from './glassTheme';
+
+export default () => {
+  const configProps = useGlassTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+//// Geek Theme
+
+// ========== geekTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+import { createStyles } from 'antd-style';
+import { clsx } from 'clsx';
+
+const useStyles = createStyles((props) => {
+  const { css, cssVar } = props;
+
+  const lightBorder = {
+    border: `${cssVar.lineWidth} solid ${cssVar.colorPrimary}`,
+    boxShadow: `0 0 3px ${cssVar.colorPrimary}, inset 0 0 10px ${cssVar.colorPrimary}`,
+  };
+
+  return {
+    lightBorder,
+    app: css({
+      textShadow: `0 0 5px color-mix(in srgb, currentColor 50%, transparent)`,
+    }),
+    modalContainer: css({
+      ...lightBorder,
+      padding: 0,
+    }),
+    modalHeader: css({
+      padding: `${cssVar.padding} ${cssVar.paddingLG}`,
+      margin: 0,
+      position: 'relative',
+
+      '&:after': {
+        ...lightBorder,
+        content: '""',
+        position: 'absolute',
+        insetInline: 0,
+        bottom: 0,
+        border: 0,
+        height: cssVar.lineWidth,
+        background: cssVar.colorPrimary,
+      },
+    }),
+    modalBody: css({
+      padding: `${cssVar.padding} ${cssVar.paddingLG}`,
+    }),
+    modalFooter: css({
+      padding: `${cssVar.padding} ${cssVar.paddingLG}`,
+    }),
+
+    buttonRoot: css({
+      ...lightBorder,
+      border: undefined,
+      borderWidth: cssVar.lineWidth,
+      borderColor: cssVar.colorPrimary,
+    }),
+    buttonRootSolid: css({
+      color: cssVar.colorBgContainer,
+      border: 'none',
+      fontWeight: 'bolder',
+    }),
+    buttonRootSolidDanger: css({
+      boxShadow: `0 0 5px ${cssVar.colorError}`,
+    }),
+
+    colorPickerBody: css({
+      pointerEvents: 'none',
+    }),
+    tooltipRoot: css({
+      padding: cssVar.padding,
+    }),
+    tooltipContainer: css({
+      ...lightBorder,
+      color: cssVar.colorPrimary,
+    }),
+    notificationRoot: css({
+      '&.ant-notification-notice, & .ant-notification-notice': {
+        ...lightBorder,
+        background: cssVar.colorBgContainer,
+        color: cssVar.colorPrimary,
+      },
+    }),
+    notificationText: css({
+      color: cssVar.colorPrimary,
+    }),
+    notificationClose: css({
+      color: cssVar.colorPrimary,
+    }),
+    progressTrack: css({
+      backgroundColor: cssVar.colorPrimary,
+    }),
+    menuRoot: css({
+      '&.ant-menu.ant-menu-dark .ant-menu-submenu-selected > .ant-menu-submenu-title': {
+        color: cssVar.colorPrimary,
+      },
+      '&.ant-menu.ant-menu-dark .ant-menu-item-selected': {
+        color: '#000',
+      },
+    }),
+  };
+});
+
+const useGeekTheme = () => {
+  const { styles } = useStyles();
+
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.darkAlgorithm,
+        token: {
+          borderRadius: 0,
+          lineWidth: 2,
+          colorPrimary: '#39ff14',
+          colorText: '#39ff14',
+          colorInfo: '#39ff14',
+          controlHeightSM: 26,
+          controlHeight: 34,
+        },
+        components: {
+          Notification: {
+            colorSuccessBg: 'rgba(57, 255, 20, 0.08)',
+            colorErrorBg: 'rgba(255, 77, 79, 0.12)',
+            colorInfoBg: 'rgba(57, 255, 20, 0.08)',
+            colorWarningBg: 'rgba(250, 219, 20, 0.12)',
+          },
+          Layout: {
+            bodyBg: '#030603',
+            footerBg: '#030603',
+            headerBg: '#051105',
+            headerColor: '#39ff14',
+            siderBg: '#030603',
+            triggerBg: '#051105',
+            triggerColor: '#39ff14',
+          },
+          Menu: {
+            darkGroupTitleColor: 'rgba(57, 255, 20, 0.45)',
+            darkItemBg: 'transparent',
+            darkItemColor: 'rgba(57, 255, 20, 0.72)',
+            darkItemHoverBg: 'rgba(57, 255, 20, 0.12)',
+            darkItemHoverColor: '#39ff14',
+            darkItemSelectedBg: '#39ff14',
+            darkItemSelectedColor: '#39ff14',
+            darkPopupBg: '#030603',
+            darkSubMenuItemBg: 'transparent',
+          },
+          Button: {},
+          Alert: {},
+          Modal: {},
+          Card: {},
+          Tooltip: {},
+          Checkbox: {},
+          Radio: {},
+          Select: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: '#39ff14',
+            defaultColor: '#39ff14',
+            remainingColor: 'rgba(57, 255, 20, 0.18)',
+          },
+          Steps: {},
+          Slider: {},
+          ColorPicker: {},
+        },
+      },
+      app: {
+        className: styles.app,
+      },
+      modal: {
+        classNames: {
+          container: styles.modalContainer,
+          header: styles.modalHeader,
+          body: styles.modalBody,
+          footer: styles.modalFooter,
+        },
+      },
+      button: {
+        classNames: ({ props }) => ({
+          root: clsx(
+            styles.buttonRoot,
+            props.variant === 'solid' && styles.buttonRootSolid,
+            props.variant === 'solid' && props.danger && styles.buttonRootSolidDanger,
+          ),
+        }),
+      },
+
+      alert: {
+        className: styles.lightBorder,
+      },
+      colorPicker: {
+        classNames: {
+          root: styles.lightBorder,
+          body: styles.colorPickerBody,
+        },
+        arrow: false,
+      },
+      select: {
+        classNames: {
+          root: styles.lightBorder,
+        },
+      },
+      datePicker: {
+        classNames: {
+          root: styles.lightBorder,
+        },
+      },
+      input: {
+        classNames: {
+          root: styles.lightBorder,
+        },
+      },
+      inputNumber: {
+        classNames: {
+          root: styles.lightBorder,
+        },
+      },
+      tooltip: {
+        arrow: false,
+        classNames: {
+          root: styles.tooltipRoot,
+          container: styles.tooltipContainer,
+        },
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+          title: styles.notificationText,
+          description: styles.notificationText,
+          close: styles.notificationClose,
+        },
+      },
+      progress: {
+        classNames: {
+          track: styles.progressTrack,
+        },
+      },
+      wave: {},
+      card: {},
+      checkbox: {},
+      dropdown: {},
+      popover: {},
+      menu: {
+        classNames: {
+          root: styles.menuRoot,
+        },
+      },
+      switch: {},
+      radio: {},
+      segmented: {},
+    }),
+    [
+      styles.app,
+      styles.buttonRoot,
+      styles.buttonRootSolid,
+      styles.buttonRootSolidDanger,
+      styles.colorPickerBody,
+      styles.lightBorder,
+      styles.menuRoot,
+      styles.modalBody,
+      styles.modalContainer,
+      styles.modalFooter,
+      styles.modalHeader,
+      styles.notificationClose,
+      styles.notificationRoot,
+      styles.notificationText,
+      styles.progressTrack,
+      styles.tooltipContainer,
+      styles.tooltipRoot,
+    ],
+  );
+};
+export default useGeekTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useGeekTheme from './geekTheme';
+
+export default () => {
+  const configProps = useGeekTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+/// Document theme
+
+// ========== larkTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+
+const useLarkTheme = () => {
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorPrimary: '#00B96B',
+          borderRadius: 4,
+        },
+        components: {
+          Layout: {
+            bodyBg: '#f7fbf8',
+            footerBg: '#f7fbf8',
+            headerBg: '#ffffff',
+            headerColor: '#1f2329',
+            siderBg: '#ffffff',
+            triggerBg: '#eff7f2',
+            triggerColor: '#1f2329',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+          },
+          Button: {},
+          Alert: {},
+          Modal: {},
+          Card: {},
+          Tooltip: {},
+          Checkbox: {},
+          Radio: {},
+          Select: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: '#1f2329',
+            defaultColor: '#00B96B',
+            remainingColor: 'rgba(0, 185, 107, 0.12)',
+          },
+          Steps: {},
+          Slider: {},
+          ColorPicker: {},
+          Notification: {},
+        },
+      },
+      wave: {},
+      app: {},
+      card: {},
+      modal: {},
+      button: {},
+      alert: {},
+      colorPicker: {},
+      checkbox: {},
+      dropdown: {},
+      select: {},
+      datePicker: {},
+      input: {},
+      inputNumber: {},
+      popover: {},
+      tooltip: {},
+      notification: {},
+      switch: {},
+      radio: {},
+      segmented: {},
+      progress: {},
+    }),
+    [],
+  );
+};
+
+export default useLarkTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useLarkTheme from './larkTheme';
+
+export default () => {
+  const configProps = useLarkTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+//// Blossom Theme
+
+// ========== blossomTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+
+const useBlossomTheme = () => {
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorPrimary: '#ED4192',
+          borderRadius: 16,
+        },
+        components: {
+          Layout: {
+            bodyBg: '#fff4fa',
+            footerBg: '#fff4fa',
+            headerBg: '#ffffff',
+            headerColor: '#3f2330',
+            siderBg: '#fff7fb',
+            triggerBg: '#ffe4f0',
+            triggerColor: '#ED4192',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+          },
+          Button: {},
+          Alert: {},
+          Modal: {},
+          Card: {},
+          Tooltip: {},
+          Checkbox: {},
+          Radio: {},
+          Select: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: '#3f2330',
+            defaultColor: '#ED4192',
+            remainingColor: 'rgba(237, 65, 146, 0.14)',
+          },
+          Steps: {},
+          Slider: {},
+          ColorPicker: {},
+          Notification: {},
+        },
+      },
+      wave: {},
+      app: {},
+      card: {},
+      modal: {},
+      button: {},
+      alert: {},
+      colorPicker: {},
+      checkbox: {},
+      dropdown: {},
+      select: {},
+      datePicker: {},
+      input: {},
+      inputNumber: {},
+      popover: {},
+      tooltip: {},
+      notification: {},
+      switch: {},
+      radio: {},
+      segmented: {},
+      progress: {},
+    }),
+    [],
+  );
+};
+
+export default useBlossomTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useBlossomTheme from './blossomTheme';
+
+export default () => {
+  const configProps = useBlossomTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};
+
+//// Serene Theme
+
+// ========== sereneTheme.ts ==========
+
+import { useMemo } from 'react';
+import { theme } from 'antd';
+import type { ConfigProviderProps } from 'antd';
+
+const useSereneTheme = () => {
+  return useMemo<ConfigProviderProps>(
+    () => ({
+      theme: {
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorPrimary: '#312721',
+          colorSuccess: '#49795d',
+          colorWarning: '#cc9433',
+          colorError: '#be4237',
+          colorInfo: '#507395',
+          colorTextBase: '#2a231d',
+          colorBgBase: '#f8f6f2',
+          colorPrimaryBg: '#f3efe8',
+          colorPrimaryBgHover: '#ebe7e0',
+          colorPrimaryBorder: '#d9d0c6',
+          colorPrimaryBorderHover: '#c7a56b',
+          colorPrimaryHover: '#3f342d',
+          colorPrimaryActive: '#221c18',
+          colorPrimaryText: '#312721',
+          colorPrimaryTextHover: '#3f342d',
+          colorPrimaryTextActive: '#221c18',
+          colorSuccessBg: '#eef5f0',
+          colorSuccessBgHover: '#e0ebe4',
+          colorSuccessBorder: '#b8d4c3',
+          colorSuccessBorderHover: '#8fb9a0',
+          colorSuccessHover: '#3d6a4f',
+          colorSuccessActive: '#335a43',
+          colorSuccessText: '#49795d',
+          colorSuccessTextHover: '#3d6a4f',
+          colorSuccessTextActive: '#335a43',
+          colorWarningBg: '#faf5eb',
+          colorWarningBgHover: '#f3e8d4',
+          colorWarningBorder: '#e8d4a8',
+          colorWarningBorderHover: '#d9bc7a',
+          colorWarningHover: '#b87f2a',
+          colorWarningActive: '#9a6922',
+          colorWarningText: '#cc9433',
+          colorWarningTextHover: '#b87f2a',
+          colorWarningTextActive: '#9a6922',
+          colorErrorBg: '#faf0ee',
+          colorErrorBgHover: '#f5e0dc',
+          colorErrorBorder: '#e8b5ae',
+          colorErrorBorderHover: '#d98f84',
+          colorErrorHover: '#a8382f',
+          colorErrorActive: '#8f2f27',
+          colorErrorText: '#be4237',
+          colorErrorTextHover: '#a8382f',
+          colorErrorTextActive: '#8f2f27',
+          colorInfoBg: '#eef2f6',
+          colorInfoBgHover: '#e0e8ef',
+          colorInfoBorder: '#b8c9d9',
+          colorInfoBorderHover: '#8fa8be',
+          colorInfoHover: '#426178',
+          colorInfoActive: '#365263',
+          colorInfoText: '#507395',
+          colorInfoTextHover: '#426178',
+          colorInfoTextActive: '#365263',
+          colorText: '#2a231d',
+          colorTextSecondary: '#766a60',
+          colorTextTertiary: '#9a8f84',
+          colorTextQuaternary: '#c4bab0',
+          colorTextDisabled: '#c4bab0',
+          colorBgContainer: '#fcfaf8',
+          colorBgElevated: '#fcfaf8',
+          colorBgLayout: '#f8f6f2',
+          colorBgSpotlight: 'rgba(42, 35, 29, 0.85)',
+          colorBgMask: 'rgba(42, 35, 29, 0.45)',
+          colorBorder: '#e2dcd5',
+          colorBorderSecondary: '#eeebe7',
+          fontFamily: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
+          fontSize: 14,
+          lineHeight: 1.6,
+          borderRadius: 4,
+          borderRadiusXS: 2,
+          borderRadiusSM: 4,
+          borderRadiusLG: 6,
+          padding: 16,
+          paddingSM: 12,
+          paddingLG: 24,
+          margin: 16,
+          marginSM: 12,
+          marginLG: 24,
+          boxShadow: '0 1px 2px rgba(42, 35, 29, 0.04), 0 8px 24px -12px rgba(42, 35, 29, 0.08)',
+          boxShadowSecondary:
+            '0 2px 4px rgba(42, 35, 29, 0.05), 0 24px 48px -16px rgba(42, 35, 29, 0.14)',
+          motionDurationMid: '0.3s',
+          motionEaseInOut: 'ease',
+        },
+        components: {
+          Button: {
+            primaryShadow: 'none',
+            defaultShadow: 'none',
+            dangerShadow: 'none',
+            defaultBorderColor: '#e2dcd5',
+            defaultColor: '#2a231d',
+            defaultBg: '#fcfaf8',
+            defaultHoverBg: '#f8f6f2',
+            defaultHoverBorderColor: '#d9d0c6',
+            defaultHoverColor: '#2a231d',
+            defaultActiveBg: '#ebe7e0',
+            defaultActiveBorderColor: '#d9d0c6',
+            borderRadius: 4,
+            fontWeight: 500,
+          },
+          Input: {
+            activeShadow: 'none',
+            hoverBorderColor: '#c7a56b',
+            activeBorderColor: '#312721',
+            borderRadius: 4,
+            colorBgContainer: '#fcfaf8',
+          },
+          Select: {
+            optionSelectedBg: '#f3efe8',
+            optionActiveBg: '#f8f6f2',
+            optionSelectedFontWeight: 500,
+            borderRadius: 4,
+          },
+          Layout: {
+            bodyBg: '#f8f6f2',
+            footerBg: '#f8f6f2',
+            headerBg: '#fcfaf8',
+            headerColor: '#2a231d',
+            siderBg: '#2c241c',
+            lightSiderBg: '#2c241c',
+            triggerBg: '#3c332a',
+            triggerColor: '#e8e2d9',
+          },
+          Menu: {
+            activeBarWidth: 0,
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+            itemColor: 'rgba(232, 226, 217, 0.7)',
+            itemHoverColor: '#e8e2d9',
+            itemSelectedColor: '#ebe4d8',
+            subMenuItemSelectedColor: 'rgba(232, 226, 217, 0.7)',
+            itemHoverBg: 'rgba(60, 51, 42, 0.4)',
+            itemSelectedBg: '#3c332a',
+            itemBorderRadius: 0,
+            itemMarginInline: 12,
+            itemHeight: 40,
+          },
+          Card: {
+            borderRadiusLG: 4,
+          },
+          Modal: {
+            borderRadiusLG: 6,
+          },
+          Alert: {
+            borderRadiusLG: 4,
+          },
+          Progress: {
+            circleTextColor: '#2a231d',
+            defaultColor: '#312721',
+            remainingColor: 'rgba(49, 39, 33, 0.08)',
+          },
+          Switch: {
+            trackHeight: 22,
+            trackMinWidth: 44,
+          },
+          Checkbox: {
+            borderRadiusSM: 2,
+          },
+          Slider: {
+            trackBg: '#ebe7e0',
+            trackHoverBg: '#e2dcd5',
+            handleColor: '#c7a56b',
+            railSize: 4,
+          },
+          Notification: {
+            colorSuccessBg: '#eef5f0',
+            colorErrorBg: '#faf0ee',
+            colorInfoBg: '#eef2f6',
+            colorWarningBg: '#faf5eb',
+          },
+          Table: {
+            headerBg: '#f3efe8',
+            headerColor: '#766a60',
+            borderColor: '#e2dcd5',
+          },
+          Tooltip: {},
+          Radio: {},
+        },
+      },
+      wave: {},
+      app: {},
+      card: {},
+      modal: {},
+      button: {},
+      alert: {},
+      colorPicker: {},
+      checkbox: {},
+      dropdown: {},
+      select: {},
+      datePicker: {},
+      input: {},
+      inputNumber: {},
+      popover: {},
+      tooltip: {},
+      notification: {},
+      switch: {},
+      radio: {},
+      segmented: {},
+      progress: {},
+    }),
+    [],
+  );
+};
+
+export default useSereneTheme;
+
+// ========== App.tsx ==========
+
+import React from 'react';
+import { ConfigProvider } from 'antd';
+import useSereneTheme from './sereneTheme';
+
+export default () => {
+  const configProps = useSereneTheme();
+
+  return <ConfigProvider {...configProps}>{/* Your App */}</ConfigProvider>;
+};

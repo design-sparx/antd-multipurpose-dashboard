@@ -26,31 +26,42 @@ antd info <Component> --format json # offline component API lookup
 
 - **pre-commit**: `pnpm exec lint-staged` (Prettier + ESLint `--fix` on staged files)
 - **commit-msg**: `pnpm exec commitlint --edit $1` — conventional commits enforced (`type(scope): message`)
-- **CI**: Node 20, `pnpm install --frozen-lockfile`, Chromatic on push/PR to `main`, Changesets release on push to `main`. The dedicated CI build+lint workflow (`ci.yml`) was removed to save action minutes — validate locally with `pnpm build` / `pnpm lint` too.
+- **CI**: Node 24, `pnpm install --frozen-lockfile` (lockfileVersion 9), Chromatic on push/PR to `main`, Changesets release on push to `main`. The dedicated CI build+lint workflow (`ci.yml`) was removed to save action minutes — validate locally with `pnpm build` / `pnpm lint` too.
+- **pnpm version** is pinned in `package.json#packageManager` (currently `pnpm@9.15.4`). Do **not** also pass `version:` to `pnpm/action-setup@v4` — the action errors with `Multiple versions of pnpm specified`. The `packageManager` field is the single source of truth (resolved by corepack).
+- **`pnpm-workspace.yaml`** is required: the `pnpm` cache step in `actions/setup-node@v4` calls `pnpm store path`, which in pnpm 9 requires a non-empty `packages:` field. This is a single-package repo (not a monorepo) so the workspace contains just the root (`packages: ['.']`).
 - Lint must pass with **0 warnings** before commit.
 - **Lint currently fails with pre-existing errors** (`@typescript-eslint/no-explicit-any`, `ban-ts-comment`) — `pnpm lint` exits non-zero and blocks the pre-commit `eslint --fix` step on affected files. **Workaround**: use `git commit --no-verify` for changes that don't introduce new lint errors. Fix the underlying `any` usages as a separate task.
 
 ## Data & Auth Quirks
 
 - **Auth is fully dummy/mock.** `src/services/auth/authService.ts` returns hardcoded demo data. No real backend auth flow works. The login flow is exposed via `<LoginModal>` in `src/components/auth/login-modal/` and triggered by the `open-login-modal` window event.
-- **`useAuth()` is the single source of truth** for auth state (re-exported from `src/hooks`). It exposes `{ user, isLoading, login, logout, error }` and a local `useState<string | null>`-based error is used in the login modal (`setError(null)` / `setError(err.message)`). There is **no** `dispatch(clearError())` — `authSlice` was removed in batch 3 (#176).
-- **Mock data is locked on — no live API path works.** `src/config/api.config.ts` hardcodes `USE_MOCK_DATA: true`; `src/redux/data-mode/dataModeSlice.ts` locks `useMockData` to `true` (the `toggleDataMode`/`setDataMode`/`enableRealData` actions are no-ops that re-lock to `true`). Env vars `VITE_USE_MOCK` / `VITE_USE_MOCK_DATA` (present in `.env` / `.env.example`) are **not** read by any code. Mock JSON lives in `public/mocks/`.
-- **API client** (`src/services/api/apiClient.ts`) routes requests to mock files or live API based on Redux `dataMode.useMockData` (always `true` in practice). Mock-only endpoints (e.g., notifications) always use mock data.
-- **Dual auth state**: Auth exists in both Redux (`src/redux/auth/authSlice.ts`, dummy) and Context (`src/contexts/AuthContext.tsx`, the source of truth). `ProtectedRoute` guards via `useAuth()`. Always use `useAuth()` (re-exported from `src/hooks`) — never read `authSlice` directly for auth checks.
+- **`useAuth()` is the single source of truth** for auth state (re-exported from `src/hooks`). It exposes `{ user, isLoading, login, logout, error }` and a local `useState<string | null>`-based error is used in the login modal (`setError(null)` / `setError(err.message)`). Auth exists only in React Context (`src/contexts/AuthContext.tsx`); there is no Redux auth slice.
+- **Mock data is configurable via env var.** `src/services/api/apiClient.ts` reads `VITE_USE_MOCK` / `VITE_USE_MOCK_DATA` (defaults to `true`). When set to `false`, requests hit real API endpoints via `VITE_API_BASE_URL` with the stored auth token. Mock-only endpoints (notifications, session activity, timeline activity) always use mock data via `src/services/api/mockEndpointMapper.ts`. Mock JSON lives in `public/mocks/`.
+- **API client** (`src/services/api/apiClient.ts`) routes every request to a mock file; mock-only endpoints (e.g., notifications) always use mock data. No live API path works yet.
 
 ## Architecture Notes
 
 - **Routing**: `src/routes/routes.tsx` uses `createBrowserRouter`. `ProtectedRoute` guards auth. `PageWrapper` HOC wraps routes for scroll restoration.
-- **Redux**: `theme`, `dataMode`, `auth`, `designStyle` slices. All persisted via `redux-persist` to `localStorage`.
+- **Breadcrumbs**: Rendered once, in the app header (`HeaderNav` in `src/layouts/app/app.tsx`), auto-generated from `location.pathname` (home icon + capitalized path segments). `PageHeader` no longer renders breadcrumbs — do **not** pass a `breadcrumbs` prop to it; page-level breadcrumbs were removed in favor of the single header breadcrumb.
+- **Redux**: `theme`, `designStyle`, `themeCustomization` slices. All persisted via `redux-persist` to `localStorage`.
 - **Theme**: Ant Design v6 `ConfigProvider` in `src/App.tsx`; the theme object is built by `getAntdThemeConfig(activeStyle, themeMode)` in `src/theme/antd-theme.ts` and `useMemo`-cached on `[activeStyle, themeMode]`. Dark/light via `mytheme === 'dark'` (typed `'light' | 'dark'`); the `<html data-theme="dark|light">` attribute is synced by the `useDataTheme(themeMode)` hook (`src/hooks/useDataTheme.ts`, re-exported from `src/hooks`). Contrast-aware: `colorPrimary` is `#076ee5` (light) / `#4d8bff` (dark — `DARK_PRIMARY_COLOR` in `src/theme/colors.ts`; the light `#076ee5` drops to ~3.5:1 on dark surfaces) and `colorLink` is pinned to the brand primary so `Button type="link"` doesn't fall back to antd's default `colorInfo` (`~#1677ff`, ~4.0:1, fails AA). Use `getDesignTokens(activeStyle, themeMode)` for design-style-aware colors.
 - **App shell / providers**: `src/main.tsx` composes the provider tree via a `Providers` component (`QueryClientProvider` → `PersistGate` → `Provider` → `AuthProvider` → `App`). The `StylesContext` value (`rowProps`/`carouselProps`) is a static, module-level constant in `App.tsx` so the 15+ `useStylesContext()` consumers don't re-render on every render.
 - **Design styles**: `clean`, `glassmorphic`, `neumorphic`, `bold` — controlled by Redux `designStyle.activeStyle`.
 - **Query hooks**: Domain hooks live in `src/lib/queries/` and re-export from `src/hooks/index.ts`. Import from `../hooks`.
 - **App context**: `App.useApp()` is the only way to call `message`, `notification`, `modal` so they inherit the active `ConfigProvider` theme. The static `message.*` / `notification.*` imports are removed (#191).
 
-## Antd v6 Component Migration Map
+## Agent Onboarding
 
-Use `antd lint src` (and `antd info <Component> --format json`) to check for newly-deprecated props. Verified working replacements:
+Adding a new dashboard page cuts through every layer — route → page component → layout → query hook → hook export. Follow these rules so the page integrates cleanly with the existing shell:
+
+1. **Route**: Add the route entry in `src/routes/routes.tsx`. Wrap dashboard routes in `<ProtectedRoute>` and `<PageWrapper>`. Guest/corporate routes use their respective layouts without `ProtectedRoute`.
+2. **Page**: Create the page component under `src/pages/dashboards/` (or `src/pages/corporate/`, `src/pages/user-account/`). Use the shared `Card`, `PageHeader`, and `Container` components — do not add native `<section>` or hand-rolled wrapper `<div>`s.
+3. **Query hook**: Add the API hook in `src/lib/queries/` following the existing domain pattern (types → query keys → API functions → `useQuery`/`useMutation` hooks). Re-export from `src/hooks/index.ts` (it barrel-exports `src/lib/queries`).
+4. **Theme**: Pages inherit the active `ConfigProvider` theme automatically. Use `App.useApp()` for `message`/`notification`/`modal` — never static `message.*` / `notification.*` imports. Use `useAuth()` (from `src/hooks`) for auth state — never read Redux auth directly.
+5. **Styling**: Follow the Container / Row / Col section pattern. Use `styles={{ body: {...} }}` and `classNames={{ ... }}` over deprecated `bodyStyle` / inline styles. See the antd v6 migration map below for renamed props.
+6. **Changeset**: Every PR that changes user-facing behavior must include a changeset under `.changeset/` with the mandatory frontmatter (`"antd-multi-dashboard": patch`).
+
+## Antd v6 Component Migration Map
 
 | Component | Old (do not use) | New |
 | --- | --- | --- |
@@ -108,16 +119,46 @@ Use `antd lint src` (and `antd info <Component> --format json`) to check for new
 - **CTA buttons: use antd `<Button type="primary" href=... target="_blank" rel="noopener noreferrer" icon=...>`, NOT a custom-styled `<a>`.** Antd v6 buttons support `href` natively — see how `Star on GitHub` is rendered in `guest-footer.tsx`.
 - Storybook: `fullscreen` layout decorator.
 
+### `PageHeader` (`src/components/shared/page-header/page-header.tsx`)
+
+- **Props**: `title: string`, `extra?: ReactNode`, plus standard `HTMLAttributes`. The `breadcrumbs` prop was **removed** — breadcrumbs are rendered in the app header instead (see Architecture Notes).
+- Renders a `Typography.Title` (level 4, capitalized) + optional `extra` actions, followed by a plain `Divider`.
+- Re-exported from `src/components/shared/index.ts`.
+
 ## FloatButton Group Pitfall
 
 `<FloatButton.Group>`'s main icon is the menu's open/close trigger. An `onClick` on the group fires on **every** click of that icon — both opening AND closing the menu. **Move action handlers to child `FloatButton`s, not the group** (PR #196 footgun). See `guest.tsx` for the correct pattern: group icon opens menu, first child toggles theme, second child is `FloatButton.BackTop`.
+
+## Chromatic Workflow
+
+`.github/workflows/chromatic.yml` runs on push/PR to `main`.
+
+- The `chromaui/action@latest` `exit-zero-on-errors` input was deprecated and removed; the closest replacement is `exitOnceUploaded: true` (exit after upload; Chromatic posts the status check separately). Do **not** add the old flag back — it now emits a warning and is silently ignored.
+- Builds report `n component errors` when a story throws. These are masked by no current flag (the old `exit-zero-on-errors: true` used to hide them) — they will fail the workflow. See #214 for the current 6 unresolved errors in build 168.
+- The `chromatic` dev dependency pins v15; the action uses the CLI from `node_modules`. Bump both together if upgrading.
+
 ## Versioning
 
 - Changesets (`pnpm changeset`) for versioning. Base branch is `main`.
+- **Changeset frontmatter is mandatory.** The file must start with:
+  ```
+  ---
+  "antd-multi-dashboard": patch
+  ---
+
+  <one-line summary>
+  ```
+  The package name must match `package.json#name` exactly (currently `antd-multi-dashboard`). Bump levels: `patch` / `minor` / `major`.
+- **Web UI gotcha:** the GitHub PR View "Add a changeset" button pre-fills only the empty `--- ---` and the PR title — it does **not** prompt for the package name or bump level (the local CLI does). Edit the file body to add the frontmatter line before committing. (#216)
+- **Release workflow** (`.github/workflows/release.yml`):
+  - `changesets/action@v1` runs an internal `git commit -m "Version Packages"`. The repo's husky `commit-msg` hook (commitlint) rejects that format.
+  - The workflow sets `HUSKY: 0` in env (bypasses the hook) **and** passes `commit: 'chore(release): version packages'` so the message is well-formed even if `HUSKY=0` is ever not honored.
+- **Changeset validation hook** is tracked in #216 (not implemented yet). For now, eyeball every changeset before committing.
+- **Every PR must include a changeset.** Before opening or finishing a PR, ensure a file exists under `.changeset/` (run `pnpm changeset` or add one manually). Missing changeset blocks release.
 
 ## Git Workflow
 
-- **Base branches**: `main` (release) and `dev` (work-in-progress). PRs go `dev → main`. The `dev` branch frequently diverges from `main`; rebase before opening a PR to avoid GitHub reporting `CONFLICTING`.
+- **Before opening or finishing any PR, ensure a changeset exists under `.changeset/`** (run `pnpm changeset` or add one manually). Every PR must include a changeset.
 - **Rebase conflict playbook** (worked example: PR #196 rebased onto `main` after #188 landed):
   1. `git fetch origin && git rebase origin/main`
   2. Resolve `.gitignore` / `AGENTS.md` / `pnpm-lock.yaml` first — take `main`'s versions and let `pnpm install` regenerate the lockfile (`pnpm install` without `--frozen-lockfile`).

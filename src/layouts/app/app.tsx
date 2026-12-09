@@ -1,5 +1,4 @@
 import {
-  Badge,
   Breadcrumb,
   Button,
   Dropdown,
@@ -7,6 +6,7 @@ import {
   FloatButton,
   Layout,
   MenuProps,
+  Popover,
   App,
   Skeleton,
   theme,
@@ -14,7 +14,7 @@ import {
   Typography,
 } from 'antd';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AppstoreOutlined,
   BgColorsOutlined,
@@ -25,7 +25,7 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   MessageOutlined,
-  SearchOutlined,
+  MoreOutlined,
   QuestionCircleOutlined,
   QuestionOutlined,
   SettingOutlined,
@@ -53,6 +53,8 @@ import {
 } from '../../constants';
 import { useDesignStyle } from '../../hooks/useDesignStyle';
 import { useAuth } from '../../contexts';
+import { setRouterNavigate } from '../../services/api/apiClient';
+import './styles.css';
 const { Content } = Layout;
 
 type AppLayoutProps = {
@@ -64,18 +66,34 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
     token: { borderRadius },
   } = theme.useToken();
   const isMobile = useMediaQuery({ maxWidth: 769 });
+  const isNarrow = useMediaQuery({ maxWidth: 575 });
   const [collapsed, setCollapsed] = useState(true);
   const [navFill, setNavFill] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const contentRef = useRef<HTMLElement>(null);
   const [styleDrawerOpen, setStyleDrawerOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
+  const [actionsOpen, setActionsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Expose react-router navigation to the API client so 401 responses redirect
+  // client-side (preserving `from`) instead of hard-reloading the window.
+  useEffect(() => {
+    setRouterNavigate(navigate);
+  }, [navigate]);
+
   const floatBtnRef = useRef(null);
   const { tokens, styleName } = useDesignStyle();
   const { user, logout } = useAuth();
   const { message } = App.useApp();
+
+  useEffect(() => {
+    const handleOpenStyleDrawer = () => setStyleDrawerOpen(true);
+    window.addEventListener('open-style-drawer', handleOpenStyleDrawer);
+    return () =>
+      window.removeEventListener('open-style-drawer', handleOpenStyleDrawer);
+  }, []);
 
   const handleLogout = async () => {
     message.open({
@@ -123,98 +141,101 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
     },
   ];
 
-  const commandPaletteItems = [
-    {
-      key: 'dashboard-default',
-      label: 'Default Dashboard',
-      path: '/dashboards/default',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-projects',
-      label: 'Projects Dashboard',
-      path: '/dashboards/projects',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-ecommerce',
-      label: 'Ecommerce Dashboard',
-      path: '/dashboards/ecommerce',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-marketing',
-      label: 'Marketing Dashboard',
-      path: '/dashboards/marketing',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-social',
-      label: 'Social Dashboard',
-      path: '/dashboards/social',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-bidding',
-      label: 'Bidding Dashboard',
-      path: '/dashboards/bidding',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-learning',
-      label: 'Learning Dashboard',
-      path: '/dashboards/learning',
-      category: 'Dashboards',
-    },
-    {
-      key: 'dashboard-logistics',
-      label: 'Logistics Dashboard',
-      path: '/dashboards/logistics',
-      category: 'Dashboards',
-    },
-    {
-      key: 'profile-details',
-      label: 'Profile Details',
-      path: '/user-profile/details',
-      category: 'Profile',
-    },
-    {
-      key: 'profile-settings',
-      label: 'Settings',
-      path: '/user-profile/settings',
-      category: 'Profile',
-    },
-    {
-      key: 'profile-security',
-      label: 'Security',
-      path: '/user-profile/security',
-      category: 'Profile',
-    },
-    {
-      key: 'corporate-about',
-      label: 'About',
-      path: '/corporate/about',
-      category: 'Corporate',
-    },
-    {
-      key: 'corporate-contact',
-      label: 'Contact',
-      path: '/corporate/contact',
-      category: 'Corporate',
-    },
-    {
-      key: 'corporate-pricing',
-      label: 'Pricing',
-      path: '/corporate/pricing',
-      category: 'Corporate',
-    },
-    {
-      key: 'corporate-faqs',
-      label: 'FAQs',
-      path: '/corporate/faqs',
-      category: 'Corporate',
-    },
-  ];
+  const commandPaletteItems = useMemo(
+    () => [
+      {
+        key: 'dashboard-default',
+        label: 'Default Dashboard',
+        path: '/dashboards/default',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-projects',
+        label: 'Projects Dashboard',
+        path: '/dashboards/projects',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-ecommerce',
+        label: 'Ecommerce Dashboard',
+        path: '/dashboards/ecommerce',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-marketing',
+        label: 'Marketing Dashboard',
+        path: '/dashboards/marketing',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-social',
+        label: 'Social Dashboard',
+        path: '/dashboards/social',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-bidding',
+        label: 'Bidding Dashboard',
+        path: '/dashboards/bidding',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-learning',
+        label: 'Learning Dashboard',
+        path: '/dashboards/learning',
+        category: 'Dashboards',
+      },
+      {
+        key: 'dashboard-logistics',
+        label: 'Logistics Dashboard',
+        path: '/dashboards/logistics',
+        category: 'Dashboards',
+      },
+      {
+        key: 'profile-details',
+        label: 'Profile Details',
+        path: '/user-profile/details',
+        category: 'Profile',
+      },
+      {
+        key: 'profile-settings',
+        label: 'Settings',
+        path: '/user-profile/settings',
+        category: 'Profile',
+      },
+      {
+        key: 'profile-security',
+        label: 'Security',
+        path: '/user-profile/security',
+        category: 'Profile',
+      },
+      {
+        key: 'corporate-about',
+        label: 'About',
+        path: '/corporate/about',
+        category: 'Corporate',
+      },
+      {
+        key: 'corporate-contact',
+        label: 'Contact',
+        path: '/corporate/contact',
+        category: 'Corporate',
+      },
+      {
+        key: 'corporate-pricing',
+        label: 'Pricing',
+        path: '/corporate/pricing',
+        category: 'Corporate',
+      },
+      {
+        key: 'corporate-faqs',
+        label: 'FAQs',
+        path: '/corporate/faqs',
+        category: 'Corporate',
+      },
+    ],
+    []
+  );
 
   useEffect(() => {
     setCollapsed(isMobile);
@@ -236,15 +257,69 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
       ? 0
       : SIDER_COLLAPSED_WIDTH
     : SIDER_WIDTH;
-  const sidebarMargin = `${sidebarWidth}px`;
+  // On mobile the fixed sidebar overlays content below the header. Reserving
+  // its 200px width would leave only 175px for the header's navigation controls.
+  const sidebarMargin = isMobile ? '0px' : `${sidebarWidth}px`;
 
   // Compute header background based on design style
-  const headerBg = navFill ? tokens.headerFilledBg : 'none';
-  const headerBackdrop = navFill ? tokens.headerFilledBackdrop : 'none';
-  const headerShadow = navFill ? tokens.headerFilledShadow : 'none';
+  // Surface styles: transparent until scrolled, then filled/blurred.
+  // Native styles: always use the antd Layout.headerBg token (no override).
+  const { headerBg, headerBackdrop, headerShadow, layoutBg } = useMemo(() => {
+    const headerBg = tokens
+      ? navFill
+        ? tokens.headerFilledBg
+        : 'none'
+      : undefined;
+    const headerBackdrop = tokens
+      ? navFill
+        ? tokens.headerFilledBackdrop
+        : 'none'
+      : undefined;
+    const headerShadow = tokens
+      ? navFill
+        ? tokens.headerFilledShadow
+        : 'none'
+      : 'none';
 
-  // Neumorphic uses its own background for the whole layout
-  const layoutBg = styleName === 'neumorphic' ? tokens.surfaceBg : undefined;
+    // Neumorphic uses its own background for the whole layout
+    const layoutBg = styleName === 'neumorphic' ? tokens?.surfaceBg : undefined;
+
+    return { headerBg, headerBackdrop, headerShadow, layoutBg };
+  }, [tokens, navFill, styleName]);
+
+  const secondaryActions = (
+    <Flex align="center" gap="small">
+      <Tooltip title="Apps">
+        <Button
+          aria-label="Apps"
+          icon={<AppstoreOutlined />}
+          type="text"
+          size="large"
+        />
+      </Tooltip>
+      <Tooltip title="Messages">
+        <Button
+          aria-label="Messages"
+          icon={<MessageOutlined />}
+          type="text"
+          size="large"
+        />
+      </Tooltip>
+      <Tooltip title="Changelog" placement="bottom">
+        <Button
+          aria-label="Changelog"
+          icon={<HistoryOutlined />}
+          type="text"
+          size="large"
+          onClick={() => {
+            setActionsOpen(false);
+            navigate(PATH_CHANGELOG.root);
+          }}
+        />
+      </Tooltip>
+      <LanguageSwitcher />
+    </Flex>
+  );
 
   return (
     <>
@@ -268,15 +343,22 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
             overflow: 'auto',
             position: 'fixed',
             left: 0,
-            top: 0,
+            top: isMobile ? 64 : 0,
             bottom: 0,
-            background: tokens.sidebarBg,
-            border: styleName !== 'clean' ? tokens.border : 'none',
+            zIndex: isMobile ? 2 : undefined,
+            // Surface styles set their own sidebar surface; native styles use
+            // the antd Layout.siderBg token so no inline background is set.
+            background: tokens?.sidebarBg,
+            border: tokens
+              ? styleName !== 'clean'
+                ? tokens.border
+                : 'none'
+              : 'none',
             borderLeft: 'none',
             borderTop: 'none',
             borderBottom: 'none',
-            backdropFilter: tokens.backdropFilter,
-            WebkitBackdropFilter: tokens.backdropFilter,
+            backdropFilter: tokens?.backdropFilter,
+            WebkitBackdropFilter: tokens?.backdropFilter,
             transition: 'all .2s',
           }}
         />
@@ -288,10 +370,11 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
           }}
         >
           <HeaderNav
+            className="app-header"
             style={{
               marginLeft: sidebarMargin,
               padding: navFill ? '0 1.5rem 0 0' : '0 2rem 0 0',
-              height: navFill ? 48 : 64,
+              height: 64,
               background: headerBg,
               backdropFilter: headerBackdrop,
               WebkitBackdropFilter: headerBackdrop,
@@ -306,9 +389,12 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
             }}
           >
             {/* Left: collapse + breadcrumbs */}
-            <Flex align="center" gap={8}>
+            <Flex className="app-header__navigation" align="center" gap={8}>
               <Tooltip title={`${collapsed ? 'Expand' : 'Collapse'} Sidebar`}>
                 <Button
+                  aria-label={`${collapsed ? 'Expand' : 'Collapse'} Sidebar`}
+                  aria-expanded={!collapsed}
+                  className="app-header__sidebar-toggle"
                   type="text"
                   icon={
                     collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />
@@ -322,76 +408,68 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
                 />
               </Tooltip>
               <Breadcrumb
+                aria-label="Breadcrumb"
+                classNames={{
+                  root: 'app-header__breadcrumb',
+                  item: 'app-header__breadcrumb-item',
+                  separator: 'app-header__breadcrumb-separator',
+                }}
                 items={(() => {
                   const segments = location.pathname.split('/').filter(Boolean);
                   return [
-                    { title: <HomeOutlined />, href: '/' },
+                    {
+                      title: <HomeOutlined />,
+                      href: '/',
+                      'aria-label': 'Home',
+                    },
                     ...segments.map((seg, i) => ({
-                      title: seg.charAt(0).toUpperCase() + seg.slice(1),
+                      title: (
+                        <span
+                          title={seg.charAt(0).toUpperCase() + seg.slice(1)}
+                        >
+                          {seg.charAt(0).toUpperCase() + seg.slice(1)}
+                        </span>
+                      ),
                       ...(i < segments.length - 1
                         ? {
                             href: '/' + segments.slice(0, i + 1).join('/'),
                           }
-                        : {}),
+                        : { 'aria-current': 'page' as const }),
                     })),
                   ];
                 })()}
               />
             </Flex>
             {/* Center: search */}
-            {isMobile ? (
-              <Tooltip title="Search">
-                <Button
-                  icon={<SearchOutlined />}
-                  type="text"
-                  size="large"
-                  onClick={() => {
-                    window.dispatchEvent(
-                      new KeyboardEvent('keydown', {
-                        key: 'k',
-                        ctrlKey: true,
-                      })
-                    );
-                  }}
-                />
-              </Tooltip>
-            ) : (
-              <CommandPalette items={commandPaletteItems} />
-            )}
+            <CommandPalette items={commandPaletteItems} compact={isMobile} />
             {/* Right: actions */}
-            <Flex align="center" gap="small">
-              <Tooltip title="Apps">
-                <Badge dot offset={[-4, 4]} status="processing">
+            <Flex className="app-header__actions" align="center" gap="small">
+              {isNarrow ? (
+                <Popover
+                  content={secondaryActions}
+                  trigger="click"
+                  placement="bottomRight"
+                  open={actionsOpen}
+                  onOpenChange={setActionsOpen}
+                >
                   <Button
-                    icon={<AppstoreOutlined />}
+                    aria-label="More actions"
+                    aria-expanded={actionsOpen}
+                    icon={<MoreOutlined />}
                     type="text"
                     size="large"
                   />
-                </Badge>
-              </Tooltip>
-              <Tooltip title="Messages">
-                <Badge count={3} size="small" offset={[-4, 4]}>
-                  <Button icon={<MessageOutlined />} type="text" size="large" />
-                </Badge>
-              </Tooltip>
-              <Tooltip title="Changelog" placement="bottom">
-                <Button
-                  icon={<HistoryOutlined />}
-                  type="text"
-                  size="large"
-                  onClick={() => navigate(PATH_CHANGELOG.root)}
-                />
-              </Tooltip>
-              <LanguageSwitcher />
+                </Popover>
+              ) : (
+                secondaryActions
+              )}
               <Dropdown menu={{ items }} trigger={['click']}>
-                <Flex
-                  align="center"
-                  gap={8}
+                <Button
+                  type="text"
+                  aria-label="Profile menu"
+                  className="app-header__profile"
                   style={{
-                    cursor: 'pointer',
-                    padding: '4px 8px 4px 4px',
                     borderRadius: borderRadius + 16,
-                    transition: 'background 0.2s ease',
                   }}
                 >
                   <div style={{ position: 'relative' }}>
@@ -427,7 +505,7 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
                       {user?.firstName || user?.email?.split('@')[0] || 'Admin'}
                     </Typography.Text>
                   )}
-                </Flex>
+                </Button>
               </Dropdown>
             </Flex>
           </HeaderNav>

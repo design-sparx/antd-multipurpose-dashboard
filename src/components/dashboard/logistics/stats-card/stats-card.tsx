@@ -9,7 +9,7 @@ type Props = {
   title: string;
   value: number;
   diff: number;
-  icon: any;
+  icon: React.ComponentType<{ style?: React.CSSProperties }>;
 } & CardProps;
 
 export const StatsCard = ({ icon, title, value, diff, ...others }: Props) => {

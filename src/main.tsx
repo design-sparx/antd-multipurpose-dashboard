@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import ReactGA from 'react-ga4';
 import { Provider } from 'react-redux';
@@ -6,16 +6,13 @@ import { PersistGate } from 'redux-persist/integration/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Flex, Spin } from 'antd';
 
-import App from './App.tsx';
+import App from './App';
 import './i18n';
 import './index.css';
-import { store, persistor } from './redux/store.ts';
+import { store, persistor } from './redux/store';
 import { AuthProvider } from './contexts/AuthContext';
 
 const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
-if (gaId) {
-  ReactGA.initialize(gaId);
-}
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,6 +24,7 @@ const queryClient = new QueryClient({
   },
 });
 
+// eslint-disable-next-line react-refresh/only-export-components
 function PersistLoading() {
   return (
     <Flex align="center" justify="center" style={{ height: '100vh' }}>
@@ -35,7 +33,14 @@ function PersistLoading() {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 function Providers({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    if (gaId) {
+      ReactGA.initialize(gaId);
+    }
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <PersistGate loading={<PersistLoading />} persistor={persistor}>

@@ -9,8 +9,10 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
+import type { Tasks } from '../../types';
 
 // ==================== ENUMS ====================
 
@@ -74,7 +76,7 @@ export const taskKeys = {
 // ==================== API FUNCTIONS ====================
 
 const tasksApi = {
-  getAll: () => apiRequest.get<TaskDto[]>(API_ENDPOINTS.DASHBOARD.TASKS.LIST),
+  getAll: () => apiRequest.get<Tasks[]>(API_ENDPOINTS.DASHBOARD.TASKS.LIST),
 
   getById: (id: string) =>
     apiRequest.get<TaskDto>(API_ENDPOINTS.DASHBOARD.TASKS.GET(id)),
@@ -91,7 +93,7 @@ const tasksApi = {
 
 // ==================== QUERY HOOKS ====================
 
-export const useTasks = (options?: UseQueryOptions<TaskDto[]>) => {
+export const useTasks = (options?: UseQueryOptions<Tasks[]>) => {
   return useQuery({
     queryKey: taskKeys.all,
     queryFn: tasksApi.getAll,
@@ -111,35 +113,43 @@ export const useTask = (id: string) => {
 
 export const useCreateTask = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: tasksApi.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateTask = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<TaskDto> }) =>
       tasksApi.update(id, data),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
-      queryClient.invalidateQueries({ queryKey: taskKeys.detail(variables.id) });
+      queryClient.invalidateQueries({
+        queryKey: taskKeys.detail(variables.id),
+      });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteTask = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: tasksApi.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
     },
+    onError: showError,
   });
 };

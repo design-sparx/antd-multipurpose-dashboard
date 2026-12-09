@@ -8,9 +8,6 @@ import {
   PageHeader,
   VisitorsChartCard,
 } from '../../components';
-import { HomeOutlined, PieChartOutlined } from '@ant-design/icons';
-import { DASHBOARD_ITEMS } from '../../constants';
-import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useStylesContext } from '../../contexts';
 import { useCampaigns } from '../../lib/queries';
@@ -32,37 +29,7 @@ export const MarketingDashboardPage = () => {
       <Helmet>
         <title>Marketing | Antd Dashboard</title>
       </Helmet>
-      <PageHeader
-        title="marketing dashboard"
-        breadcrumbs={[
-          {
-            title: (
-              <>
-                <HomeOutlined />
-                <span>home</span>
-              </>
-            ),
-            path: '/',
-          },
-          {
-            title: (
-              <>
-                <PieChartOutlined />
-                <span>dashboards</span>
-              </>
-            ),
-            menu: {
-              items: DASHBOARD_ITEMS.map((d) => ({
-                key: d.title,
-                title: <Link to={d.path}>{d.title}</Link>,
-              })),
-            },
-          },
-          {
-            title: 'marketing',
-          },
-        ]}
-      />
+      <PageHeader title="marketing dashboard" />
       <Row {...stylesContext?.rowProps}>
         <Col xs={24} sm={12} lg={6}>
           <MarketingStatsCard

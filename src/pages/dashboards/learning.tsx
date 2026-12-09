@@ -2,8 +2,6 @@ import { Col, Row } from 'antd';
 import {
   FileProtectOutlined,
   FileSyncOutlined,
-  HomeOutlined,
-  PieChartOutlined,
   SafetyCertificateOutlined,
   UsergroupAddOutlined,
 } from '@ant-design/icons';
@@ -17,12 +15,22 @@ import {
   ProgressCard,
   StudyStatisticsCard,
 } from '../../components';
-import { DASHBOARD_ITEMS } from '../../constants';
-import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { useCourses, useStudyStatistics, useRecommendedCourses, useExams, useCommunityGroups } from '../../lib/queries';
+import {
+  useCourses,
+  useStudyStatistics,
+  useRecommendedCourses,
+  useExams,
+  useCommunityGroups,
+} from '../../lib/queries';
 import { useStylesContext } from '../../contexts';
-import { LearningCourses, StudyStatistics, RecommendedCourses, Exam, CommunityGroup } from '../../types';
+import {
+  LearningCourses,
+  StudyStatistics,
+  RecommendedCourses,
+  Exam,
+  CommunityGroup,
+} from '../../types';
 
 export const LearningDashboardPage = () => {
   const stylesContext = useStylesContext();
@@ -72,37 +80,7 @@ export const LearningDashboardPage = () => {
       <Helmet>
         <title>Learning | Antd Dashboard</title>
       </Helmet>
-      <PageHeader
-        title="learning dashboard"
-        breadcrumbs={[
-          {
-            title: (
-              <>
-                <HomeOutlined />
-                <span>home</span>
-              </>
-            ),
-            path: '/',
-          },
-          {
-            title: (
-              <>
-                <PieChartOutlined />
-                <span>dashboards</span>
-              </>
-            ),
-            menu: {
-              items: DASHBOARD_ITEMS.map((d) => ({
-                key: d.title,
-                title: <Link to={d.path}>{d.title}</Link>,
-              })),
-            },
-          },
-          {
-            title: 'learning',
-          },
-        ]}
-      />
+      <PageHeader title="learning dashboard" />
       <Row {...stylesContext?.rowProps}>
         {/* Stats cards - top row */}
         <Col xs={24} sm={12} lg={6}>

@@ -9,6 +9,7 @@ import {
   useQueryClient,
   UseQueryOptions,
 } from '@tanstack/react-query';
+import { useMutationError } from './use-mutation-error';
 import { apiRequest } from '../../services/api/apiClient';
 import { API_ENDPOINTS } from '../../services/api/endpoints';
 
@@ -126,17 +127,20 @@ export const useSeller = (id: string) => {
 
 export const useCreateSeller = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: sellersApi.create,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: sellerKeys.all });
     },
+    onError: showError,
   });
 };
 
 export const useUpdateSeller = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<SellerDto> }) =>
@@ -147,16 +151,19 @@ export const useUpdateSeller = () => {
         queryKey: sellerKeys.detail(variables.id),
       });
     },
+    onError: showError,
   });
 };
 
 export const useDeleteSeller = () => {
   const queryClient = useQueryClient();
+  const showError = useMutationError();
 
   return useMutation({
     mutationFn: sellersApi.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: sellerKeys.all });
     },
+    onError: showError,
   });
 };

@@ -38,7 +38,8 @@ const PieChart = () => {
     label: {
       type: 'inner',
       offset: '-50%',
-      content: ({ percent }: any) => `${(percent * 100).toFixed(0)}%`,
+      content: ({ percent }: { percent: number }) =>
+        `${(percent * 100).toFixed(0)}%`,
       style: {
         textAlign: 'center',
         fontSize: 12,
@@ -68,7 +69,7 @@ const PieChart = () => {
     legend: false,
   };
 
-  // @ts-ignore
+  // @ts-expect-error - Pie chart config type mismatch with antd-charts
   return <Pie {...config} />;
 };
 

@@ -11,6 +11,8 @@ on:
 # List of jobs
 jobs:
   chromatic-deployment:
+    # Skip gracefully when no Chromatic project token is configured (forks/PRs).
+    if: ${{ secrets.CHROMATIC_PROJECT_TOKEN != '' }}
     # Operating System
     runs-on: ubuntu-latest
     # Job steps
@@ -20,10 +22,10 @@ jobs:
           fetch-depth: 0
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-      - name: Setup Node.js 20
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -33,4 +35,6 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           buildScriptName: build-storybook
-          exit-zero-on-errors: true
+          # Exit as soon as the build is uploaded; don't block PR status on
+          # visual diff review (Chromatic posts a status check separately).
+          exitOnceUploaded: true
