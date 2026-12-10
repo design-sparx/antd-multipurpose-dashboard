@@ -9,6 +9,7 @@ export { ExportButton } from './export-button/export-button';
 export { ErrorBoundary } from './error-boundary/error-boundary';
 export { Flex } from './flex/flex';
 export { GuestFooter } from './guest-footer/guest-footer';
+export { HelpDrawer } from './help-drawer/help-drawer';
 export { LanguageSwitcher } from './language-switcher/language-switcher';
 export { Loader } from './loader/loader';
 export { Logo } from './logo/logo';

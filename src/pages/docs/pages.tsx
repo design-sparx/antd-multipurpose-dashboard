@@ -190,11 +190,12 @@ export const DocsPagesPage = () => {
         dataSource={PAGES}
         renderItem={(item: PageItem) => (
           <List.Item>
-            <a href={item.path} style={{ textDecoration: 'none', color: 'inherit' }}>
+            <a
+              href={item.path}
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
               <List.Item.Meta
-                avatar={
-                  <Button type="text">{item.name}</Button>
-                }
+                avatar={<Button type="text">{item.name}</Button>}
                 title={item.name}
                 description={item.desc}
               />
