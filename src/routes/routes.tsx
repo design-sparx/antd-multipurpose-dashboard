@@ -1,6 +1,7 @@
 import { createBrowserRouter, Outlet, useLocation } from 'react-router-dom';
 import {
   AccountDeactivePage,
+  AnalyticsDashboardPage,
   BiddingDashboardPage,
   CorporateAboutPage,
   CorporateContactPage,
@@ -9,6 +10,11 @@ import {
   CorporatePricingPage,
   CorporateTeamPage,
   DefaultDashboardPage,
+  DocsComponentsPage,
+  DocsComponentPage,
+  DocsPage,
+  DocsPagePage,
+  DocsPagesPage,
   EcommerceDashboardPage,
   Error400Page,
   Error403Page,
@@ -16,8 +22,12 @@ import {
   Error500Page,
   Error503Page,
   ErrorPage,
+  FinanceDashboardPage,
   GalleryPage,
+  HealthcareDashboardPage,
   HomePage,
+  LearningDashboardPage,
+  LogisticsDashboardPage,
   MarketingDashboardPage,
   OtpAuthPage,
   PasswordResetPage,
@@ -38,11 +48,6 @@ import {
   UserProfileSecurityPage,
   VerifyEmailPage,
   WelcomePage,
-  LearningDashboardPage,
-  LogisticsDashboardPage,
-  AnalyticsDashboardPage,
-  HealthcareDashboardPage,
-  FinanceDashboardPage,
 } from '../pages';
 import {
   CorporateLayout,
@@ -338,6 +343,33 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <GalleryPage />,
+      },
+    ],
+  },
+  {
+    path: '/docs',
+    element: <PageWrapper children={<DashboardLayout />} />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        index: true,
+        element: <DocsPage />,
+      },
+      {
+        path: 'components',
+        element: <DocsComponentsPage />,
+      },
+      {
+        path: 'components/:component',
+        element: <DocsComponentPage />,
+      },
+      {
+        path: 'pages',
+        element: <DocsPagesPage />,
+      },
+      {
+        path: 'pages/:page',
+        element: <DocsPagePage />,
       },
     ],
   },

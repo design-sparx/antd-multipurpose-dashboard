@@ -102,9 +102,13 @@ const healthcareApi = {
   },
   appointments: {
     getAll: () =>
-      apiRequest.get<AppointmentDto[]>(API_ENDPOINTS.DASHBOARD.APPOINTMENTS.LIST),
+      apiRequest.get<AppointmentDto[]>(
+        API_ENDPOINTS.DASHBOARD.APPOINTMENTS.LIST
+      ),
     getById: (id: string) =>
-      apiRequest.get<AppointmentDto>(API_ENDPOINTS.DASHBOARD.APPOINTMENTS.GET(id)),
+      apiRequest.get<AppointmentDto>(
+        API_ENDPOINTS.DASHBOARD.APPOINTMENTS.GET(id)
+      ),
   },
   doctors: {
     getAll: () =>
@@ -116,7 +120,9 @@ const healthcareApi = {
     getAll: () =>
       apiRequest.get<DepartmentDto[]>(API_ENDPOINTS.DASHBOARD.DEPARTMENTS.LIST),
     getById: (id: string) =>
-      apiRequest.get<DepartmentDto>(API_ENDPOINTS.DASHBOARD.DEPARTMENTS.GET(id)),
+      apiRequest.get<DepartmentDto>(
+        API_ENDPOINTS.DASHBOARD.DEPARTMENTS.GET(id)
+      ),
   },
 };
 
@@ -140,7 +146,9 @@ export const usePatient = (id: string) => {
 
 // ==================== APPOINTMENTS QUERY HOOKS ====================
 
-export const useAppointments = (options?: UseQueryOptions<AppointmentDto[]>) => {
+export const useAppointments = (
+  options?: UseQueryOptions<AppointmentDto[]>
+) => {
   return useQuery({
     queryKey: appointmentKeys.all,
     queryFn: healthcareApi.appointments.getAll,

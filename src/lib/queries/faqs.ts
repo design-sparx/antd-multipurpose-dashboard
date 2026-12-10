@@ -29,8 +29,7 @@ export const faqKeys = {
 // ==================== API FUNCTIONS ====================
 
 const faqsApi = {
-  getAll: () =>
-    apiRequest.get<FaqDto[]>(API_ENDPOINTS.DASHBOARD.FAQS.LIST),
+  getAll: () => apiRequest.get<FaqDto[]>(API_ENDPOINTS.DASHBOARD.FAQS.LIST),
   getById: (id: string) =>
     apiRequest.get<FaqDto>(API_ENDPOINTS.DASHBOARD.FAQS.GET(id)),
 };

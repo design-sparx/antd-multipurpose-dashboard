@@ -121,8 +121,7 @@ const learningApi = {
       ),
   },
   exams: {
-    getAll: () =>
-      apiRequest.get<ExamDto[]>(API_ENDPOINTS.DASHBOARD.EXAMS.LIST),
+    getAll: () => apiRequest.get<ExamDto[]>(API_ENDPOINTS.DASHBOARD.EXAMS.LIST),
     getById: (id: string) =>
       apiRequest.get<ExamDto>(API_ENDPOINTS.DASHBOARD.EXAMS.GET(id)),
   },
