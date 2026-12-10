@@ -143,7 +143,9 @@ export const DocsComponentPage = () => {
       <Row gutter={[0, 32]}>
         <Col xs={24} lg={16}>
           <Card title="Example" style={{ marginBottom: 24 }}>
-            <div style={{ padding: 24 }}>{Example()}</div>
+            <div style={{ padding: 24 }}>
+              <Example />
+            </div>
           </Card>
         </Col>
         <Col xs={24} lg={8}>
