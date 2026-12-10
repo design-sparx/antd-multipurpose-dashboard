@@ -1,5 +1,11 @@
 # antd-multi-dashboard
 
+## 2.0.6
+
+### Patch Changes
+
+- 29a360d: Add in-app /docs route with UI component examples and page scenarios for users and agents
+
 ## 2.0.5
 
 ### Patch Changes
